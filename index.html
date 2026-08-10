@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deal India — Premium Electronics Store in Udaipur</title>
+  <meta name="description"
+    content="Shop premium TVs, ACs, Refrigerators, Washing Machines and more. Expert advice by Manoj Ji, 0% EMI, free installation and same-day delivery in Udaipur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- HERO BANNER CAROUSEL -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-wrapper">
+          <!-- Navigation Arrows -->
+          <button class="hero-arrow hero-arrow-prev" onclick="prevHeroSlide()" title="Previous Offer"><i
+              class="bi bi-chevron-left"></i></button>
+          <button class="hero-arrow hero-arrow-next" onclick="nextHeroSlide()" title="Next Offer"><i
+              class="bi bi-chevron-right"></i></button>
+
+          <!-- Clickable Banner Slide Card -->
+          <a href="category.html?deal=1" class="hero-banner-card" id="heroBannerLink"
+            style="background: linear-gradient(135deg, #FFF6ED 0%, #FFF0E1 40%, #E8F8F0 100%);">
+            <div class="hero-banner-inner">
+              <div class="hero-banner-left">
+                <div class="hero-sale-badge">
+                  <span class="badge-flag" id="heroBadgeFlag">FREEDOM SALE</span>
+                  <span class="badge-sub" id="heroBadgeSub">STARTS 8TH AUG · EARLY ACCESS: 7TH AUG</span>
+                </div>
+                <h1 class="hero-banner-title" id="heroTitle">
+                  Premium Smart TVs<br><span id="heroDiscount">Get extra 25% Off</span>
+                </h1>
+                <div class="hero-banner-brands" id="heroBrands">Samsung, LG, Sony & more</div>
+
+                <div class="hero-bank-bar" id="heroBankBar">
+                  <span class="bank-badge">SBI Card</span>
+                  <div class="bank-text">
+                    <strong>10% Instant Discount*</strong>
+                    <span>with SBI Credit Card (also valid on EMI Trxns.)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-banner-right">
+                <div class="hero-pedestal-wrap">
+                  <div class="hero-pedestal-base"></div>
+                  <div class="hero-pedestal-top"></div>
+                  <img
+                    src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&auto=format&fit=crop&q=80"
+                    alt="Featured Product" class="hero-product-img" id="heroImg" />
+                </div>
+                <span class="hero-tc-tag">*T&C Apply</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Page Control Dots -->
+          <div class="hero-dots-wrap">
+            <div class="hero-dot-pill active" onclick="heroGoTo(0)"><span class="hero-dot-fill"></span></div>
+            <div class="hero-dot-pill" onclick="heroGoTo(1)"><span class="hero-dot-fill"></span></div>
+            <div class="hero-dot-pill" onclick="heroGoTo(2)"><span class="hero-dot-fill"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USP STRIP -->
+    <section class="usp-strip">
+      <div class="container">
+        <div class="usp-grid">
+          <div class="usp-item">
+            <div class="usp-icon"><i class="bi bi-credit-card-2-front"></i></div>
+            <div>
+              <div class="usp-title">0% Interest EMI</div>
+              <div class="usp-desc">Up to 24 months, no-cost</div>
+            </div>
+          </div>
+          <div class="usp-item">
+            <div class="usp-icon"><i class="bi bi-truck"></i></div>
+            <div>
+              <div class="usp-title">Express Delivery</div>
+              <div class="usp-desc">Same-day in Udaipur</div>
+            </div>
+          </div>
+          <div class="usp-item">
+            <div class="usp-icon"><i class="bi bi-tools"></i></div>
+            <div>
+              <div class="usp-title">Free Installation</div>
+              <div class="usp-desc">By certified technicians</div>
+            </div>
+          </div>
+          <div class="usp-item">
+            <div class="usp-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <div class="usp-title">Brand Warranty</div>
+              <div class="usp-desc">100% genuine products</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-sub">Find exactly what you're looking for</p>
+          </div>
+          <a href="category.html" class="section-link">View all <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="cat-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- BEST SELLERS -->
+    <section class="section bg-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Best Sellers</h2>
+            <p class="section-sub">Most loved by our customers in Udaipur</p>
+          </div>
+          <a href="category.html?bestsellers=1" class="section-link">See all <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="product-row" id="bestSellerGrid"></div>
+      </div>
+    </section>
+
+    <!-- MANOJ JI KI SALAH -->
+    <section class="manoj-section section-sm">
+      <div class="container">
+        <div class="manoj-inner">
+          <div class="manoj-content">
+            <div class="manoj-tag"><i class="bi bi-star-fill"></i> Trusted Expert</div>
+            <h2 class="manoj-title">Confused Which Product to Buy?</h2>
+            <p class="manoj-desc">Manoj Ji has 25+ years of electronics expertise. Get personalized buying advice —
+              absolutely free. No pressure, just honest guidance.</p>
+            <div class="manoj-stats">
+              <div>
+                <div class="manoj-stat__num">25+</div>
+                <div class="manoj-stat__lbl">Years Experience</div>
+              </div>
+              <div>
+                <div class="manoj-stat__num">10K+</div>
+                <div class="manoj-stat__lbl">Happy Families</div>
+              </div>
+              <div>
+                <div class="manoj-stat__num">100%</div>
+                <div class="manoj-stat__lbl">Honest Advice</div>
+              </div>
+            </div>
+            <div class="flex gap-4 flex-wrap">
+              <a href="expert-salah.html" class="btn btn-primary btn-lg">Read Buying Guides</a>
+              <a href="technicians.html" class="btn btn-outline-dark btn-lg">Call Technician</a>
+            </div>
+          </div>
+          <div>
+            <div class="manoj-card">
+              <div class="manoj-avatar">M</div>
+              <div class="manoj-card-name">Manoj Ji</div>
+              <div class="manoj-card-role">Chief Electronics Advisor · Deal India</div>
+              <div class="manoj-quote">"Always check the energy rating first. A 5-star AC may cost more upfront, but
+                saves ₹8,000+ every year on electricity bills."</div>
+              <div class="manoj-guides">
+                <div class="manoj-guide"><i class="bi bi-check-circle-fill"></i> TV Buying Guide 2026</div>
+                <div class="manoj-guide"><i class="bi bi-check-circle-fill"></i> AC Size Calculator</div>
+                <div class="manoj-guide"><i class="bi bi-check-circle-fill"></i> Fridge vs Freezer Guide</div>
+                <div class="manoj-guide"><i class="bi bi-check-circle-fill"></i> Inverter vs Non-Inverter AC</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED BRANDS GRID -->
+    <section class="brand-strip">
+      <div class="container">
+        <div class="section-header mb-6">
+          <div>
+            <h2 class="section-title">Official Brand Partners</h2>
+            <p class="section-sub">100% Genuine electronics with direct manufacturer warranties</p>
+          </div>
+          <a href="brand-detail.html" class="section-link">View all brands <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="brand-grid-home" id="brandGridHome"></div>
+      </div>
+    </section>
+
+    <!-- TODAY'S DEALS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Today's Deals</h2>
+            <p class="section-sub">Limited-time offers — grab before they expire</p>
+          </div>
+          <a href="category.html?deal=1" class="section-link">See all deals <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="deals-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TECHNICIAN SPOTLIGHT -->
+    <section class="section bg-surface">
+      <div class="container">
+        <div class="tech-spotlight">
+          <div class="flex justify-between items-center flex-wrap gap-4">
+            <div>
+              <div class="badge badge-accent mb-3"><i class="bi bi-patch-check-fill"></i> Doorstep Service</div>
+              <h2 class="text-3xl font-black text-white" style="letter-spacing:-0.03em;">Certified Technicians in
+                Udaipur</h2>
+              <p class="text-ink-3 mt-2" style="color: rgba(255,255,255,.7);">Need professional installation or rapid
+                repair? Call background-checked local experts directly from our site.</p>
+            </div>
+            <a href="technicians.html" class="btn btn-primary btn-lg">Call a Technician <i
+                class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="tech-grid-home" id="techGridHome"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REWARDS & LOYALTY SPOTLIGHT -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="rewards-banner-home">
+          <div>
+            <div class="badge badge-warning mb-2"><i class="bi bi-gift-fill"></i> Deal India Club</div>
+            <h3 class="text-2xl font-black text-ink" style="letter-spacing:-0.02em;">Earn Rewards on Every Purchase</h3>
+            <p class="text-ink-2 mt-1">Get 1 Point for every ₹100 spent. Plus get 500 bonus welcome points on signup!
+            </p>
+          </div>
+          <div class="flex items-center gap-4 flex-wrap">
+            <div class="text-right">
+              <div class="text-xs text-ink-3 font-semibold uppercase tracking-wider">Welcome Bonus</div>
+              <div class="text-2xl font-black text-accent">500 Points (₹500 Value)</div>
+            </div>
+            <a href="rewards.html" class="btn btn-dark">View Rewards <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER TESTIMONIALS -->
+    <section class="section bg-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Trusted by Udaipur Families</h2>
+            <p class="section-sub">Real stories from local shoppers in Hiran Magri, Sector 11, and Panchwati</p>
+          </div>
+        </div>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                  class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="testimonial-text">"Manoj Ji personally helped us choose our 65-inch Samsung QLED. Same-day
+                delivery in Hiran Magri and free wall mounting. Fantastic local service!"</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">VS</div>
+              <div>
+                <div class="font-bold text-ink text-sm">Vikram Sharma</div>
+                <div class="text-xs text-ink-3">Hiran Magri, Udaipur</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                  class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="testimonial-text">"Got 0% EMI on Voltas 1.5 Ton AC without any processing fee. Technician Suresh
+                came within 2 hours and finished installation cleanly."</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">PM</div>
+              <div>
+                <div class="font-bold text-ink text-sm">Pooja Mehta</div>
+                <div class="text-xs text-ink-3">Pratap Nagar, Udaipur</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                  class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="testimonial-text">"Redeemed 1,200 reward points on LG Front Load Washing Machine order.
+                Authentic products, genuine warranty, and 100% transparent advice."</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RK</div>
+              <div>
+                <div class="font-bold text-ink text-sm">Rajesh Kothari</div>
+                <div class="text-xs text-ink-3">Sector 4, Udaipur</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    let currentHeroIdx = 0;
+    const HERO_DURATION = 4000; // ms per slide
+    let heroTimer = null;
+    let heroPaused = false;
+
+    const heroSlides = [
+      {
+        flag: 'FREEDOM SALE',
+        sub: 'STARTS 8TH AUG · EARLY ACCESS: 7TH AUG',
+        title: 'Premium Smart TVs',
+        discount: 'Get extra 25% Off',
+        brands: 'Samsung, LG, Sony & more',
+        bankBadge: 'SBI Card',
+        bankText: '10% Instant Discount* with SBI Credit Card (also valid on EMI Trxns.)',
+        link: 'category.html?cat=tv',
+        img: 'https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&auto=format&fit=crop&q=80',
+        bg: 'linear-gradient(135deg, #FFF6ED 0%, #FFF0E1 40%, #E8F8F0 100%)'
+      },
+      {
+        flag: 'SUMMER FEST',
+        sub: '0% NO-COST EMI UP TO 24 MONTHS',
+        title: '5-Star Inverter ACs',
+        discount: 'Starting ₹1,499/mo',
+        brands: 'Voltas, Daikin, LG & more',
+        bankBadge: 'ICICI Bank',
+        bankText: '10% Instant Cashback* + Free Doorstep Installation',
+        link: 'category.html?cat=ac',
+        img: 'https://images.unsplash.com/photo-1614633833026-0ab205bc7e1a?w=600&auto=format&fit=crop&q=80',
+        bg: 'linear-gradient(135deg, #EBF8FF 0%, #E6FFFA 100%)'
+      },
+      {
+        flag: 'MEGA APPLIANCE SALE',
+        sub: 'FLAT 30% OFF · FREE DELIVERY IN UDAIPUR',
+        title: 'Smart Refrigerators',
+        discount: 'Save Up To ₹12,000',
+        brands: 'Samsung, Whirlpool, LG & more',
+        bankBadge: 'HDFC Bank',
+        bankText: 'Extra ₹2,000 Instant Discount on Credit Card EMI',
+        link: 'category.html?cat=fridge',
+        img: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&auto=format&fit=crop&q=80',
+        bg: 'linear-gradient(135deg, #F0F4FF 0%, #EAEFFF 100%)'
+      }
+    ];
+
+    // ── Content swap ────────────────────────────────────────────
+    function switchHeroSlide(index) {
+      currentHeroIdx = index;
+      const slide = heroSlides[index];
+      if (!slide) return;
+
+      const card = document.getElementById('heroBannerLink');
+      const flag = document.getElementById('heroBadgeFlag');
+      const sub = document.getElementById('heroBadgeSub');
+      const title = document.getElementById('heroTitle');
+      const brands = document.getElementById('heroBrands');
+      const img = document.getElementById('heroImg');
+      const bankBar = document.getElementById('heroBankBar');
+
+      if (card) { card.style.background = slide.bg; card.href = slide.link; }
+      if (flag) flag.textContent = slide.flag;
+      if (sub) sub.textContent = slide.sub;
+      if (title) title.innerHTML = `${slide.title}<br><span>${slide.discount}</span>`;
+      if (brands) brands.textContent = slide.brands;
+      if (img) img.src = slide.img;
+      if (bankBar) {
+        bankBar.querySelector('.bank-badge').textContent = slide.bankBadge;
+        bankBar.querySelector('.bank-text').innerHTML =
+          `<strong>10% Instant Discount*</strong><span>${slide.bankText.replace('10% Instant Discount*', '')}</span>`;
+      }
+    }
+
+    // ── Progress dot reset (restart CSS animation) ──────────────
+    function _resetDots(index) {
+      const dots = document.querySelectorAll('.hero-dot-pill');
+      dots.forEach((d, i) => {
+        d.classList.remove('active');
+        // Force reflow to restart animation on newly active dot
+        void d.offsetWidth;
+        if (i === index) d.classList.add('active');
+      });
+    }
+
+    // ── Go to slide (content + dots + restart timer) ────────────
+    function heroGoTo(index) {
+      switchHeroSlide(index);
+      _resetDots(index);
+      _startHeroTimer();
+    }
+
+    // ── Auto-play timer ─────────────────────────────────────────
+    function _startHeroTimer() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        if (!heroPaused) {
+          const next = (currentHeroIdx + 1) % heroSlides.length;
+          heroGoTo(next);
+        }
+      }, HERO_DURATION);
+    }
+
+    // ── Arrow controls ──────────────────────────────────────────
+    function nextHeroSlide() { heroGoTo((currentHeroIdx + 1) % heroSlides.length); }
+    function prevHeroSlide() { heroGoTo((currentHeroIdx - 1 + heroSlides.length) % heroSlides.length); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // ── Hero auto-play init ──────────────────────────────────
+      const heroWrapper = document.querySelector('.hero-wrapper');
+      if (heroWrapper) {
+        // Set CSS variable so the animation duration matches JS timer
+        heroWrapper.style.setProperty('--hero-duration', (HERO_DURATION / 1000) + 's');
+        document.querySelectorAll('.hero-dot-pill').forEach(d =>
+          d.style.setProperty('--hero-duration', (HERO_DURATION / 1000) + 's')
+        );
+        // Pause on hover
+        heroWrapper.addEventListener('mouseenter', () => { heroPaused = true; });
+        heroWrapper.addEventListener('mouseleave', () => { heroPaused = false; });
+      }
+      // Kick off auto-play (initial dot already has .active from HTML)
+      _startHeroTimer();
+
+      // Category Grid (Cleaned: count removed)
+      const catGrid = document.getElementById('categoryGrid');
+      if (catGrid) {
+        catGrid.innerHTML = DI.categories.map(c => `
+      <a href="category.html?cat=${c.id}" class="cat-card">
+        <div class="cat-card__icon">${c.icon}</div>
+        <div class="cat-card__name">${c.name}</div>
+      </a>
+    `).join('');
+      }
+
+      // Best Sellers
+      const bsGrid = document.getElementById('bestSellerGrid');
+      if (bsGrid) {
+        bsGrid.innerHTML = DI.getBestSellers().slice(0, 4).map(p => DI.UI.buildProductCard(p)).join('');
+      }
+
+      // Brand Grid (Cleaned: product count & country removed)
+      const brandGrid = document.getElementById('brandGridHome');
+      if (brandGrid && DI.brands) {
+        brandGrid.innerHTML = DI.brands.map(b => `
+      <a href="brand-detail.html?brand=${b.id}" class="brand-card-home">
+        <div class="brand-badge-logo" style="background: ${b.color}; color: ${b.textColor || '#fff'}">${b.name.charAt(0)}</div>
+        <div class="brand-card-name">${b.name}</div>
+      </a>
+    `).join('');
+      }
+
+      // Technician Spotlight Grid
+      const techGrid = document.getElementById('techGridHome');
+      if (techGrid && DI.technicians) {
+        techGrid.innerHTML = DI.technicians.slice(0, 3).map(t => `
+      <div class="tech-card-home">
+        <div class="tech-avatar">${t.initials}</div>
+        <div>
+          <div class="font-bold text-white text-base">${t.name}</div>
+          <div class="text-xs text-ink-3 mt-1" style="color: rgba(255,255,255,.6);">${t.area} · ${t.exp} Exp</div>
+          <div class="text-xs text-gold mt-1"><i class="bi bi-star-fill"></i> ${t.rating} (${t.reviews} jobs)</div>
+        </div>
+      </div>
+    `).join('');
+      }
+
+      // Deals Grid
+      const dGrid = document.getElementById('dealsGrid');
+      if (dGrid) {
+        const deals = DI.getDealsProducts().slice(0, 4);
+        if (deals.length) {
+          dGrid.innerHTML = deals.map((p, i) => {
+            const card = DI.UI.buildProductCard(p);
+            const timer = `<div class="deal-timer" id="timer_${p.id}"><i class="bi bi-clock"></i> <span id="tc_${p.id}"></span></div>`;
+            return card.replace(/<\/div>\s*<\/div>$/, `\n        ${timer}\n      </div>\n    </div>`);
+          }).join('');
+          deals.forEach(p => {
+            DI.UI.countdown(document.getElementById(`tc_${p.id}`), p.dealExpiry);
+          });
+        } else {
+          dGrid.innerHTML = DI.products.slice(0, 4).map(p => DI.UI.buildProductCard(p)).join('');
+        }
+      }
+    });
+  </script>
+
+</body>
+
+</html>

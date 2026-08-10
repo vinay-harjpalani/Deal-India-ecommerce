@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manoj Ji Ki Salah — Expert Electronics Buying Guides & Reviews | Deal India</title>
+  <meta name="description" content="25 years of electronics expertise distilled into honest buying guides, text reviews, and video walkthroughs by Manoj Ji at Deal India Udaipur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <style>
+    /* Expert Salah Styles */
+    .expert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: var(--fw-bold);
+      font-size: var(--tx-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: var(--r-full);
+      box-shadow: 0 2px 8px rgba(245,158,11,0.3);
+    }
+
+    /* Video Review Cards */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+    }
+    .video-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #000;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .video-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .video-card:hover .video-thumb-img {
+      transform: scale(1.05);
+      opacity: 0.95;
+    }
+    .play-btn-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      background: rgba(245,158,11,0.92);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .video-card:hover .play-btn-overlay {
+      transform: translate(-50%, -50%) scale(1.12);
+      background: #f59e0b;
+    }
+    .duration-tag {
+      position: absolute;
+      bottom: var(--sp-3);
+      right: var(--sp-3);
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      font-size: var(--tx-xs);
+      font-weight: var(--fw-bold);
+      padding: var(--sp-1) var(--sp-2);
+      border-radius: var(--r-sm);
+    }
+
+    /* Modal Video Overlay */
+    .video-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .video-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .video-modal-container {
+      width: 100%;
+      max-width: 900px;
+      background: #0f172a;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .video-modal-close {
+      position: absolute;
+      top: var(--sp-3);
+      right: var(--sp-3);
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .video-modal-close:hover {
+      background: rgba(255,255,255,0.4);
+    }
+    .video-responsive-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #000;
+    }
+    .video-responsive-wrap iframe, .video-responsive-wrap video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Text Review Card */
+    .review-text-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      margin-bottom: var(--sp-6);
+      box-shadow: var(--shadow-sm);
+    }
+    .verdict-box {
+      background: #fffbe0;
+      border-left: 4px solid var(--gold);
+      padding: var(--sp-4);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      margin: var(--sp-4) 0;
+    }
+  </style>
+</head>
+<body>
+
+<div id="site-header"></div>
+<main>
+
+  <section class="section" style="padding-top: var(--sp-6);">
+    <div class="container" style="max-width:1100px;">
+
+      <!-- CATEGORY HEADER TITLE -->
+      <div class="cat-page-header" style="margin-bottom: var(--sp-6);">
+        <div class="cat-page-title-wrap">
+          <div>
+            <div class="expert-badge mb-2">
+              <i class="bi bi-patch-check-fill"></i> Unbiased Electronics Guidance
+            </div>
+            <h1 class="cat-page-title">Manoj Ji Ki Salah</h1>
+            <p class="cat-page-subtitle">25 years of hands-on electronics experience in Udaipur. Honest buying advice, text reviews, and video walkthroughs.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANOJ JI EXPERT SPOTLIGHT BANNER (PLACED ABOVE DROPDOWN FILTERS) -->
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%); color: #fff; border-radius: var(--r-xl); padding: var(--sp-6) var(--sp-8); margin-bottom: var(--sp-6); border: 1px solid rgba(245, 158, 11, 0.3); box-shadow: 0 12px 32px rgba(15,23,42,0.25); position: relative; overflow: hidden;">
+        <div style="position:absolute;right:-20px;bottom:-20px;font-size:12rem;color:rgba(255,255,255,0.03);pointer-events:none;line-height:1;">
+          <i class="bi bi-quote"></i>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:var(--sp-6);align-items:center;">
+          <!-- AVATAR & BADGE -->
+          <div style="text-align:center;">
+            <div style="position:relative;display:inline-block;">
+              <div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg, #f59e0b, #d97706);padding:3px;box-shadow:0 6px 20px rgba(245,158,11,0.4);">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop&q=80" alt="Manoj Lalwani" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+              </div>
+              <span style="position:absolute;bottom:0;right:0;background:#10b981;color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;border:2px solid #0f172a;" title="Verified Expert Advisor">
+                <i class="bi bi-check-lg"></i>
+              </span>
+            </div>
+            <div style="font-size:var(--tx-xs);color:var(--gold);font-weight:var(--fw-bold);margin-top:var(--sp-2);">Manoj Lalwani</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.6);">25+ Yrs Experience</div>
+          </div>
+
+          <!-- EXPERT INTRO & TRUST METRICS -->
+          <div>
+            <div style="display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);flex-wrap:wrap;">
+              <span style="background:rgba(245,158,11,0.2);color:var(--gold);font-size:var(--tx-xs);font-weight:var(--fw-bold);padding:2px 10px;border-radius:var(--r-full);border:1px solid rgba(245,158,11,0.3);">
+                <i class="bi bi-award-fill"></i> Founder & Chief Advisory Expert
+              </span>
+              <span style="font-size:var(--tx-xs);color:rgba(255,255,255,0.6);"><i class="bi bi-geo-alt-fill" style="color:var(--brand-light);"></i> Udaipur, Rajasthan</span>
+            </div>
+
+            <blockquote style="font-size:var(--tx-base);color:rgba(255,255,255,0.92);line-height:1.5;font-style:italic;margin-bottom:var(--sp-4);">
+              "Buying an appliance isn't just about spending money — it's an investment for your family for the next 10 years. My goal is to give you honest truth about electricity bills, real tonnage, and compressor life with <strong>0% brand bias</strong>."
+            </blockquote>
+
+            <!-- TRUST STATS PILLS -->
+            <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap;">
+              <div style="background:rgba(255,255,255,0.08);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);font-size:var(--tx-xs);display:flex;align-items:center;gap:var(--sp-2);border:1px solid rgba(255,255,255,0.1);">
+                <i class="bi bi-house-heart-fill" style="color:var(--gold);"></i> <strong>10,000+</strong> Homes Advised
+              </div>
+              <div style="background:rgba(255,255,255,0.08);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);font-size:var(--tx-xs);display:flex;align-items:center;gap:var(--sp-2);border:1px solid rgba(255,255,255,0.1);">
+                <i class="bi bi-star-fill" style="color:var(--gold);"></i> <strong>4.9/5</strong> Rating (2,500+ Reviews)
+              </div>
+              <div style="background:rgba(255,255,255,0.08);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);font-size:var(--tx-xs);display:flex;align-items:center;gap:var(--sp-2);border:1px solid rgba(255,255,255,0.1);">
+                <i class="bi bi-shield-check" style="color:#10b981;"></i> <strong>Zero Commission</strong> / No Sales Bias
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DROPDOWN FILTER BAR (PLACED BELOW MANOJ JI SPOTLIGHT BANNER) -->
+      <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:var(--r-xl);padding:var(--sp-4) var(--sp-6);margin-bottom:var(--sp-8);box-shadow:var(--shadow-sm);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:var(--sp-2);font-weight:var(--fw-bold);font-size:var(--tx-sm);color:var(--ink-2);">
+            <i class="bi bi-sliders" style="color:var(--brand);"></i> Filter Manoj Ji's Reviews & Guides:
+          </div>
+
+          <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap;flex:1;max-width:560px;justify-content:flex-end;">
+            <!-- 1. PRODUCT CATEGORY FILTER DROPDOWN -->
+            <div style="flex:1;min-width:200px;">
+              <div class="input-wrap">
+                <i class="bi bi-grid-fill input-icon" style="color:var(--gold-dark);"></i>
+                <select class="input select" id="salahCategorySelect" onchange="applySalahFilters()" style="height:42px;font-weight:var(--fw-semi);border-radius:var(--r-lg);padding-left:var(--sp-10);cursor:pointer;background-color:var(--bg-light);">
+                  <option value="all">✨ All Appliance Categories</option>
+                  <option value="tv">📺 Televisions</option>
+                  <option value="ac">❄️ Air Conditioners</option>
+                  <option value="fridge">🧊 Refrigerators</option>
+                  <option value="wm">🫧 Washing Machines</option>
+                  <option value="geyser">🔥 Geysers</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 2. REVIEW FORMAT TYPE FILTER DROPDOWN -->
+            <div style="flex:1;min-width:200px;">
+              <div class="input-wrap">
+                <i class="bi bi-funnel-fill input-icon" style="color:var(--brand);"></i>
+                <select class="input select" id="salahFormatSelect" onchange="applySalahFilters()" style="height:42px;font-weight:var(--fw-semi);border-radius:var(--r-lg);padding-left:var(--sp-10);cursor:pointer;background-color:var(--bg-light);">
+                  <option value="all">🌟 All Formats (Video & Text)</option>
+                  <option value="video">📹 Video Reviews Only</option>
+                  <option value="text">📝 Text Guides Only</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NO REVIEWS AVAILABLE STATE -->
+      <div id="noReviewsState" style="display:none; text-align:center; padding:var(--sp-12) var(--sp-6); background:var(--surface); border:1px dashed var(--border); border-radius:var(--r-xl); margin:var(--sp-6) 0; box-shadow:var(--shadow-sm);">
+        <div style="font-size:3.5rem; color:var(--ink-3); margin-bottom:var(--sp-3); opacity:0.6;">
+          <i class="bi bi-journal-x"></i>
+        </div>
+        <h3 style="font-size:var(--tx-xl); font-weight:var(--fw-black); color:var(--ink); margin-bottom:var(--sp-2);">
+          No Reviews Available
+        </h3>
+        <p style="color:var(--ink-3); max-width:480px; margin:0 auto var(--sp-6); font-size:var(--tx-sm); line-height:1.5;">
+          There are currently no reviews or buying guides matching your selected category and format criteria. Try resetting your filter selection or ask Manoj Ji directly on WhatsApp.
+        </p>
+        <div style="display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-dark" onclick="resetSalahFilters()" style="font-weight:var(--fw-bold);padding:0 var(--sp-5);height:40px;">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset Filters
+          </button>
+          <a href="https://wa.me/919876543210?text=Hi%20Manoj%20Ji,%20I%20need%20buying%20advice%20for…" target="_blank" class="btn btn-sm" style="background:#25D366;color:#fff;border:none;font-weight:var(--fw-bold);padding:0 var(--sp-5);height:40px;">
+            <i class="bi bi-whatsapp"></i> Ask Manoj Ji on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- SECTION 1: VIDEO REVIEWS & VIDEO GUIDES -->
+      <div id="video-reviews-sec" class="salah-format-block mb-12">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:var(--sp-6);flex-wrap:wrap;gap:var(--sp-3);">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--brand);font-weight:var(--fw-bold);font-size:var(--tx-xs);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--sp-1);">
+              <i class="bi bi-camera-reels-fill"></i> Interactive Video Walkthroughs
+            </div>
+            <h2 class="text-3xl font-black tracking-tight">📹 Video Reviews by Manoj Ji</h2>
+          </div>
+          <span style="color:var(--ink-3);font-size:var(--tx-sm);">Watch real hands-on tests & comparisons</span>
+        </div>
+
+        <div class="grid grid-3 gap-6" id="videoGrid">
+
+          <!-- VIDEO 1: AC BUYING GUIDE -->
+          <div class="video-card-item" data-cat="ac">
+            <div class="video-card">
+              <div class="video-thumb-wrap" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'Air Conditioner Buying Guide 2026')">
+                <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&auto=format&fit=crop&q=80" alt="AC Buying Guide Video" class="video-thumb-img">
+                <div class="play-btn-overlay"><i class="bi bi-play-fill"></i></div>
+                <div class="duration-tag"><i class="bi bi-clock"></i> 8:45</div>
+              </div>
+              <div style="padding:var(--sp-5);display:flex;flex-direction:column;flex-grow:1;">
+                <div style="display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);">
+                  <span class="badge badge-brand">Air Conditioners</span>
+                  <span style="font-size:var(--tx-xs);color:var(--ink-3);">25K Views</span>
+                </div>
+                <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);line-height:1.3;margin-bottom:var(--sp-2);">
+                  Don't Buy an AC Before Watching This! 1.5 Ton Inverter Reality Test
+                </h3>
+                <p style="font-size:var(--tx-sm);color:var(--ink-2);margin-bottom:var(--sp-4);flex-grow:1;">
+                  Manoj Ji tests real electricity consumption of 3-star vs 5-star inverter ACs in Rajasthan summer heat (45°C+).
+                </p>
+                <button class="btn btn-sm btn-light w-full" style="font-weight:var(--fw-bold);justify-content:center;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'Air Conditioner Buying Guide 2026')">
+                  <i class="bi bi-play-circle-fill" style="color:var(--gold);"></i> Watch Video Review
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEO 2: TV QLED VS OLED -->
+          <div class="video-card-item" data-cat="tv">
+            <div class="video-card">
+              <div class="video-thumb-wrap" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'QLED vs OLED TV Comparison')">
+                <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&auto=format&fit=crop&q=80" alt="TV Comparison Video" class="video-thumb-img">
+                <div class="play-btn-overlay"><i class="bi bi-play-fill"></i></div>
+                <div class="duration-tag"><i class="bi bi-clock"></i> 11:20</div>
+              </div>
+              <div style="padding:var(--sp-5);display:flex;flex-direction:column;flex-grow:1;">
+                <div style="display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);">
+                  <span class="badge badge-warning">Televisions</span>
+                  <span style="font-size:var(--tx-xs);color:var(--ink-3);">42K Views</span>
+                </div>
+                <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);line-height:1.3;margin-bottom:var(--sp-2);">
+                  QLED vs OLED TV in 2026: Which One Should You Buy for Bright Rooms?
+                </h3>
+                <p style="font-size:var(--tx-sm);color:var(--ink-2);margin-bottom:var(--sp-4);flex-grow:1;">
+                  Side-by-side comparison of Samsung QLED vs LG OLED. Learn screen size distance rules for Indian living rooms.
+                </p>
+                <button class="btn btn-sm btn-light w-full" style="font-weight:var(--fw-bold);justify-content:center;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'QLED vs OLED TV Comparison')">
+                  <i class="bi bi-play-circle-fill" style="color:var(--gold);"></i> Watch Video Review
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEO 3: WASHING MACHINE FRONT VS TOP LOAD -->
+          <div class="video-card-item" data-cat="wm">
+            <div class="video-card">
+              <div class="video-thumb-wrap" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'Washing Machine Comparison Video')">
+                <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=800&auto=format&fit=crop&q=80" alt="Washing Machine Video" class="video-thumb-img">
+                <div class="play-btn-overlay"><i class="bi bi-play-fill"></i></div>
+                <div class="duration-tag"><i class="bi bi-clock"></i> 7:15</div>
+              </div>
+              <div style="padding:var(--sp-5);display:flex;flex-direction:column;flex-grow:1;">
+                <div style="display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);">
+                  <span class="badge badge-success">Washing Machines</span>
+                  <span style="font-size:var(--tx-xs);color:var(--ink-3);">18K Views</span>
+                </div>
+                <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);line-height:1.3;margin-bottom:var(--sp-2);">
+                  Front Load vs Top Load: Water, Electricity & Fabric Care Breakdown
+                </h3>
+                <p style="font-size:var(--tx-sm);color:var(--ink-2);margin-bottom:var(--sp-4);flex-grow:1;">
+                  Manoj Ji demonstrates stain removal performance of LG AI Direct Drive vs Whirlpool Top Load.
+                </p>
+                <button class="btn btn-sm btn-light w-full" style="font-weight:var(--fw-bold);justify-content:center;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'Washing Machine Comparison Video')">
+                  <i class="bi bi-play-circle-fill" style="color:var(--gold);"></i> Watch Video Review
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEO 4: REFRIGERATOR BUYING TIPS -->
+          <div class="video-card-item" data-cat="fridge">
+            <div class="video-card">
+              <div class="video-thumb-wrap" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'Refrigerator Sizing Guide Video')">
+                <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=800&auto=format&fit=crop&q=80" alt="Refrigerator Guide Video" class="video-thumb-img">
+                <div class="play-btn-overlay"><i class="bi bi-play-fill"></i></div>
+                <div class="duration-tag"><i class="bi bi-clock"></i> 9:50</div>
+              </div>
+              <div style="padding:var(--sp-5);display:flex;flex-direction:column;flex-grow:1;">
+                <div style="display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);">
+                  <span class="badge badge-brand">Refrigerators</span>
+                  <span style="font-size:var(--tx-xs);color:var(--ink-3);">31K Views</span>
+                </div>
+                <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);line-height:1.3;margin-bottom:var(--sp-2);">
+                  Double Door vs Side-by-Side: Sizing & Convertible Mode Explained
+                </h3>
+                <p style="font-size:var(--tx-sm);color:var(--ink-2);margin-bottom:var(--sp-4);flex-grow:1;">
+                  Understanding convertible fridge modes and inverter compressor reliability for Indian homes.
+                </p>
+                <button class="btn btn-sm btn-light w-full" style="font-weight:var(--fw-bold);justify-content:center;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'Refrigerator Sizing Guide Video')">
+                  <i class="bi bi-play-circle-fill" style="color:var(--gold);"></i> Watch Video Review
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEO 5: GEYSER SAFETY & ENERGY SAVING -->
+          <div class="video-card-item" data-cat="geyser">
+            <div class="video-card">
+              <div class="video-thumb-wrap" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'Geyser Safety & Tank Comparison')">
+                <img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=800&auto=format&fit=crop&q=80" alt="Geyser Guide Video" class="video-thumb-img">
+                <div class="play-btn-overlay"><i class="bi bi-play-fill"></i></div>
+                <div class="duration-tag"><i class="bi bi-clock"></i> 6:30</div>
+              </div>
+              <div style="padding:var(--sp-5);display:flex;flex-direction:column;flex-grow:1;">
+                <div style="display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);">
+                  <span class="badge badge-warning">Geysers</span>
+                  <span style="font-size:var(--tx-xs);color:var(--ink-3);">14K Views</span>
+                </div>
+                <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);line-height:1.3;margin-bottom:var(--sp-2);">
+                  Storage Geyser vs Instant Geyser: Tank Material & Hard Water Protection
+                </h3>
+                <p style="font-size:var(--tx-sm);color:var(--ink-2);margin-bottom:var(--sp-4);flex-grow:1;">
+                  Manoj Ji explains inner tank glasslining coating to prevent corrosion in hard water areas like Udaipur.
+                </p>
+                <button class="btn btn-sm btn-light w-full" style="font-weight:var(--fw-bold);justify-content:center;" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1', 'Geyser Safety & Tank Comparison')">
+                  <i class="bi bi-play-circle-fill" style="color:var(--gold);"></i> Watch Video Review
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <hr class="divider salah-divider" style="margin:var(--sp-12) 0;">
+
+      <!-- SECTION 2: TEXT REVIEWS & BUYING GUIDES -->
+      <div id="text-reviews-sec" class="salah-format-block">
+        <div style="margin-bottom:var(--sp-6);">
+          <div style="display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--gold-dark);font-weight:var(--fw-bold);font-size:var(--tx-xs);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--sp-1);">
+            <i class="bi bi-journal-text"></i> Written Expert Guides
+          </div>
+          <h2 class="text-3xl font-black tracking-tight">📝 In-Depth Text Reviews & Advice</h2>
+        </div>
+
+        <div id="textReviewsContainer">
+
+          <!-- TEXT REVIEW 1: TV -->
+          <div class="review-text-card text-review-item" data-cat="tv">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-3);flex-wrap:wrap;gap:var(--sp-2);">
+              <span class="badge badge-warning"><i class="bi bi-tv-fill"></i> Television Advice</span>
+              <span style="font-size:var(--tx-xs);color:var(--ink-3);"><i class="bi bi-clock-history"></i> Updated August 2026</span>
+            </div>
+            <h3 style="font-size:var(--tx-xl);font-weight:var(--fw-black);margin-bottom:var(--sp-3);">
+              📺 TV Buying Guide 2026 — How to Choose Screen Size & Panel Type
+            </h3>
+            <p style="color:var(--ink-2);line-height:1.6;margin-bottom:var(--sp-4);">
+              Choosing the right TV comes down to 2 critical decisions: <strong>Viewing Distance</strong> and <strong>Room Lighting</strong>. Here is my straightforward advice after servicing thousands of homes in Rajasthan.
+            </p>
+            
+            <div style="background:var(--bg-light);padding:var(--sp-4);border-radius:var(--r-lg);margin-bottom:var(--sp-4);">
+              <strong style="display:block;margin-bottom:var(--sp-2);color:var(--ink);">📐 Screen Size Calculator Formula:</strong>
+              <div style="font-family:monospace;font-size:var(--tx-sm);color:var(--brand);background:#fff;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);display:inline-block;border:1px solid var(--border-light);">
+                Viewing Distance (in feet) × 0.84 = Ideal Screen Size (Inches)
+              </div>
+              <ul style="margin-top:var(--sp-3);padding-left:var(--sp-5);font-size:var(--tx-sm);color:var(--ink-2);list-style:disc;">
+                <li>6 – 7 Feet Distance → <strong>43 Inch TV</strong></li>
+                <li>8 – 9 Feet Distance → <strong>55 Inch TV</strong></li>
+                <li>10 – 12 Feet Distance → <strong>65 Inch TV</strong></li>
+              </ul>
+            </div>
+
+            <div class="verdict-box">
+              <strong style="color:#92400e;display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-1);">
+                <i class="bi bi-star-fill"></i> Manoj Ji Verdict:
+              </strong>
+              <p style="font-size:var(--tx-sm);color:#78350f;margin:0;">
+                For 90% of Indian living rooms with windows or bright tube lights, a <strong>Samsung QLED 55"</strong> offers the absolute best balance of brightness, color punch, and durability. OLED is worth the premium only if you watch movies in a dark room.
+              </p>
+            </div>
+          </div>
+
+          <!-- TEXT REVIEW 2: AC -->
+          <div class="review-text-card text-review-item" data-cat="ac">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-3);flex-wrap:wrap;gap:var(--sp-2);">
+              <span class="badge badge-brand"><i class="bi bi-snow"></i> Air Conditioner Advice</span>
+              <span style="font-size:var(--tx-xs);color:var(--ink-3);"><i class="bi bi-clock-history"></i> Updated August 2026</span>
+            </div>
+            <h3 style="font-size:var(--tx-xl);font-weight:var(--fw-black);margin-bottom:var(--sp-3);">
+              ❄️ AC Tonnage & Electricity Bill Savings Guide
+            </h3>
+            <p style="color:var(--ink-2);line-height:1.6;margin-bottom:var(--sp-4);">
+              Buying the wrong AC tonnage causes either under-cooling or sky-high electric bills. Always match tonnage to room square footage:
+            </p>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:var(--sp-3);margin-bottom:var(--sp-4);">
+              <div style="background:var(--bg-light);padding:var(--sp-3);border-radius:var(--r-lg);text-align:center;">
+                <div style="font-weight:var(--fw-bold);font-size:var(--tx-lg);color:var(--brand);">1.0 Ton</div>
+                <div style="font-size:var(--tx-xs);color:var(--ink-3);">Room up to 120 sq ft</div>
+              </div>
+              <div style="background:var(--bg-light);padding:var(--sp-3);border-radius:var(--r-lg);text-align:center;">
+                <div style="font-weight:var(--fw-bold);font-size:var(--tx-lg);color:var(--brand);">1.5 Ton</div>
+                <div style="font-size:var(--tx-xs);color:var(--ink-3);">Room 120 – 180 sq ft</div>
+              </div>
+              <div style="background:var(--bg-light);padding:var(--sp-3);border-radius:var(--r-lg);text-align:center;">
+                <div style="font-weight:var(--fw-bold);font-size:var(--tx-lg);color:var(--brand);">2.0 Ton</div>
+                <div style="font-size:var(--tx-xs);color:var(--ink-3);">Room 180 – 250 sq ft</div>
+              </div>
+            </div>
+
+            <div class="verdict-box">
+              <strong style="color:#92400e;display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-1);">
+                <i class="bi bi-star-fill"></i> Manoj Ji Verdict:
+              </strong>
+              <p style="font-size:var(--tx-sm);color:#78350f;margin:0;">
+                In 2026, never buy a fixed-speed AC. A <strong>5-Star Inverter AC (LG Dual Inverter or Daikin)</strong> saves ₹7,000–₹10,000 per year on electricity compared to old 3-star models. The extra cost recovers in 1.5 years!
+              </p>
+            </div>
+          </div>
+
+          <!-- TEXT REVIEW 3: REFRIGERATOR -->
+          <div class="review-text-card text-review-item" data-cat="fridge">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-3);flex-wrap:wrap;gap:var(--sp-2);">
+              <span class="badge badge-brand"><i class="bi bi-box-seam"></i> Refrigerator Advice</span>
+              <span style="font-size:var(--tx-xs);color:var(--ink-3);"><i class="bi bi-clock-history"></i> Updated August 2026</span>
+            </div>
+            <h3 style="font-size:var(--tx-xl);font-weight:var(--fw-black);margin-bottom:var(--sp-3);">
+              🧊 Refrigerator Sizing: Single vs Double Door vs Side-by-Side
+            </h3>
+            <p style="color:var(--ink-2);line-height:1.6;margin-bottom:var(--sp-4);">
+              A family of 2 to 3 members needs 190L–250L capacity. For 4 to 6 members, go minimum 300L+ double door to avoid clutter.
+            </p>
+            <div class="verdict-box">
+              <strong style="color:#92400e;display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-1);">
+                <i class="bi bi-star-fill"></i> Manoj Ji Verdict:
+              </strong>
+              <p style="font-size:var(--tx-sm);color:#78350f;margin:0;">
+                <strong>Samsung Frost-Free Double Door</strong> with Digital Inverter compressor has the lowest failure rate in our service logs over the last 8 years. Convertible modes are super useful during festivals!
+              </p>
+            </div>
+          </div>
+
+          <!-- TEXT REVIEW 4: WASHING MACHINE -->
+          <div class="review-text-card text-review-item" data-cat="wm">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-3);flex-wrap:wrap;gap:var(--sp-2);">
+              <span class="badge badge-success"><i class="bi bi-life-preserver"></i> Washing Machine Advice</span>
+              <span style="font-size:var(--tx-xs);color:var(--ink-3);"><i class="bi bi-clock-history"></i> Updated August 2026</span>
+            </div>
+            <h3 style="font-size:var(--tx-xl);font-weight:var(--fw-black);margin-bottom:var(--sp-3);">
+              🫧 Front Load vs Top Load: The Honest Truth
+            </h3>
+            <p style="color:var(--ink-2);line-height:1.6;margin-bottom:var(--sp-4);">
+              Front loaders wash cleaner, use 40% less water, consume less detergent, and don't tangle clothes. Top loaders are budget friendly and allow adding clothes mid-cycle.
+            </p>
+            <div class="verdict-box">
+              <strong style="color:#92400e;display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-1);">
+                <i class="bi bi-star-fill"></i> Manoj Ji Verdict:
+              </strong>
+              <p style="font-size:var(--tx-sm);color:#78350f;margin:0;">
+                If your budget permits ₹28,000+, buy an <strong>LG Front Load with AI DD Motor</strong>. It protects delicate garments like sarees & kurtas much better than top load agitators.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DIRECT WHATSAPP ADVICE BANNER -->
+      <div style="margin-top:var(--sp-10);background:linear-gradient(135deg, #1e1b4b 0%, #311042 100%);border-radius:var(--r-xl);padding:var(--sp-8);color:#fff;text-align:center;box-shadow:var(--shadow-xl);border:1px solid rgba(245,158,11,0.3);">
+        <div style="display:inline-flex;align-items:center;gap:var(--sp-2);background:rgba(245,158,11,0.2);color:var(--gold);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-full);font-size:var(--tx-xs);font-weight:var(--fw-bold);margin-bottom:var(--sp-3);">
+          <i class="bi bi-whatsapp"></i> Personal Consultation
+        </div>
+        <h2 style="font-size:clamp(1.5rem,3vw,2.2rem);font-weight:var(--fw-black);margin-bottom:var(--sp-3);">
+          Want Manoj Ji's Personal Recommendation for Your Home?
+        </h2>
+        <p style="color:rgba(255,255,255,0.8);max-width:560px;margin:0 auto var(--sp-6);">
+          Send us your room dimensions, budget, or preferred brands on WhatsApp — Manoj Ji or his team will send you a personalized audio/text recommendation!
+        </p>
+        <a href="https://wa.me/919876543210?text=Hi%20Manoj%20Ji,%20I%20need%20buying%20advice%20for…" target="_blank" class="btn" style="background:#25D366;color:#fff;font-weight:var(--fw-bold);height:50px;padding:0 var(--sp-8);border-radius:var(--r-lg);font-size:var(--tx-base);border:none;">
+          <i class="bi bi-whatsapp" style="font-size:1.25rem;"></i> Ask Manoj Ji on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<!-- VIDEO MODAL POPUP -->
+<div class="video-modal-backdrop" id="videoModalBackdrop" onclick="closeVideoModal(event)">
+  <div class="video-modal-container" onclick="event.stopPropagation()">
+    <button class="video-modal-close" onclick="closeVideoModal()"><i class="bi bi-x-lg"></i></button>
+    <div style="padding:var(--sp-3) var(--sp-4);background:#1e293b;color:#fff;font-weight:var(--fw-bold);" id="videoModalTitle">
+      Video Review
+    </div>
+    <div class="video-responsive-wrap">
+      <iframe id="videoModalIframe" src="" title="Video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+function applySalahFilters() {
+  const cat = document.getElementById('salahCategorySelect').value;
+  const format = document.getElementById('salahFormatSelect').value;
+
+  const videoSec = document.getElementById('video-reviews-sec');
+  const textSec = document.getElementById('text-reviews-sec');
+  const dividers = document.querySelectorAll('.salah-divider');
+  const noState = document.getElementById('noReviewsState');
+
+  let visibleVideos = 0;
+  let visibleTexts = 0;
+
+  // Filter video cards by category
+  document.querySelectorAll('.video-card-item').forEach(item => {
+    const matchesCat = (cat === 'all' || item.getAttribute('data-cat') === cat);
+    const visible = matchesCat && (format === 'all' || format === 'video');
+    item.style.display = visible ? '' : 'none';
+    if (visible) visibleVideos++;
+  });
+
+  // Filter text review items by category
+  document.querySelectorAll('.text-review-item').forEach(item => {
+    const matchesCat = (cat === 'all' || item.getAttribute('data-cat') === cat);
+    const visible = matchesCat && (format === 'all' || format === 'text');
+    item.style.display = visible ? '' : 'none';
+    if (visible) visibleTexts++;
+  });
+
+  // Show/Hide section blocks based on format and matching item count
+  if (videoSec) videoSec.style.display = (format !== 'text' && visibleVideos > 0) ? '' : 'none';
+  if (textSec) textSec.style.display = (format !== 'video' && visibleTexts > 0) ? '' : 'none';
+  dividers.forEach(d => d.style.display = (format === 'all' && visibleVideos > 0 && visibleTexts > 0) ? '' : 'none');
+
+  // Empty state handling
+  const totalVisible = (format === 'video' ? visibleVideos : format === 'text' ? visibleTexts : (visibleVideos + visibleTexts));
+  if (noState) {
+    noState.style.display = totalVisible === 0 ? 'block' : 'none';
+  }
+}
+
+function resetSalahFilters() {
+  const catSel = document.getElementById('salahCategorySelect');
+  const fmtSel = document.getElementById('salahFormatSelect');
+  if (catSel) catSel.value = 'all';
+  if (fmtSel) fmtSel.value = 'all';
+  applySalahFilters();
+}
+
+function openVideoModal(url, title) {
+  const modal = document.getElementById('videoModalBackdrop');
+  const iframe = document.getElementById('videoModalIframe');
+  const titleEl = document.getElementById('videoModalTitle');
+  
+  iframe.src = url;
+  if(titleEl) titleEl.textContent = title;
+  modal.classList.add('open');
+}
+
+function closeVideoModal() {
+  const modal = document.getElementById('videoModalBackdrop');
+  const iframe = document.getElementById('videoModalIframe');
+  modal.classList.remove('open');
+  iframe.src = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeVideoModal();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions (FAQs) — Deal India</title>
+  <meta name="description" content="Find answers to all your questions about orders, payments, 0% EMI, delivery, installation, warranty, discounts, rewards, and return policies at Deal India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+<main>
+
+  <section class="section" style="padding-top: var(--sp-6);">
+    <div class="container" style="max-width:980px;">
+
+      <!-- CATEGORY HEADER TITLE (COMPACT & MATCHING CATEGORY.HTML) -->
+      <div class="cat-page-header" style="margin-bottom: var(--sp-8); border-bottom: 1px solid var(--border-light); padding-bottom: var(--sp-6);">
+        <div class="cat-page-title-wrap" style="display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;">
+          <div>
+            <h1 class="cat-page-title">Frequently Asked Questions</h1>
+            <p class="cat-page-subtitle">Find instant answers to questions regarding orders, 0% EMI, delivery, installation, warranty, and rewards.</p>
+          </div>
+          
+          <!-- CATEGORY TOPIC DROPDOWN (REPLACES PILLS) -->
+          <div style="min-width: 250px;">
+            <label for="faqCategorySelect" style="display:block;font-size:var(--tx-xs);font-weight:var(--fw-bold);color:var(--ink-3);margin-bottom:var(--sp-1);text-transform:uppercase;letter-spacing:0.04em;">Filter Topic</label>
+            <div class="input-wrap">
+              <i class="bi bi-funnel-fill input-icon" style="color:var(--brand);"></i>
+              <select class="input select" id="faqCategorySelect" onchange="filterCategory(this.value)" style="height:44px;font-weight:var(--fw-semi);border-radius:var(--r-lg);padding-left:var(--sp-10);cursor:pointer;background-color:var(--surface);">
+                <option value="all">📁 All Topics</option>
+                <option value="orders">📦 Orders & Shipping</option>
+                <option value="payments">💳 0% EMI & Discounts</option>
+                <option value="returns">🔄 Returns & Warranty</option>
+                <option value="installation">🛠️ Installation & Service</option>
+                <option value="rewards">🎁 Reward Points</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ ACCORDION LIST -->
+      <div id="faqAccordion">
+
+        <!-- ORDERS & SHIPPING -->
+        <div class="faq-section-block" data-cat="orders">
+          <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);margin-bottom:var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);">
+            <i class="bi bi-truck" style="color:var(--brand);"></i> Orders, Shipping & Delivery
+          </h3>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>How fast is delivery in Udaipur and surrounding areas?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              We offer standard <strong>Same-Day or Next-Day Delivery</strong> across Udaipur city limits for orders placed before 3:00 PM. For surrounding areas in Rajasthan (Rajsamand, Chittorgarh, Dungarpur, Banswara), delivery typically takes 24–48 hours.
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>Are there any delivery charges for heavy appliances like ACs and Fridges?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              <strong>FREE delivery</strong> is available on all orders above ₹5,000 across Udaipur. For heavy appliances outside city limits, a nominal transit fee of ₹299–₹499 may apply based on exact pin code.
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>How can I track the live location of my order?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              Once your order is dispatched, you will receive an SMS and WhatsApp message containing a live tracking link. You can also log into your account and view live status under <strong>My Account → Orders</strong>.
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>Is Cash on Delivery (COD) available?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              Yes, Cash on Delivery (COD) as well as Pay on Delivery (via UPI / Card machine at doorstep) is available for orders up to ₹50,000.
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin:var(--sp-6) 0;" data-cat="sep">
+
+        <!-- PAYMENTS, EMI & DISCOUNTS -->
+        <div class="faq-section-block" data-cat="payments">
+          <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);margin-bottom:var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);">
+            <i class="bi bi-credit-card" style="color:var(--brand);"></i> 0% No-Cost EMI & Bank Discounts
+          </h3>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>How does the 0% No-Cost EMI offer work?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              No-Cost EMI is available on orders above ₹8,000 across leading credit & debit cards (HDFC, ICICI, SBI, Axis, Bajaj Finserv). The total interest charged by your bank is discounted upfront on your cart value, making your net interest ₹0.
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>Can I combine coupon codes with bank cashback offers?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              Yes! Coupon promo codes (e.g. <code>DEAL500</code>) can be combined with instant bank cashback offers at checkout for maximum savings.
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>Do you accept Bajaj Finserv EMI Card and TV/AC exchange offers?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              Yes! We accept Bajaj Finserv EMI cards as well as TV & AC old product exchange bonuses in store and online. Contact us on WhatsApp for instant exchange value quotes.
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin:var(--sp-6) 0;" data-cat="sep">
+
+        <!-- RETURNS & WARRANTY -->
+        <div class="faq-section-block" data-cat="returns">
+          <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);margin-bottom:var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);">
+            <i class="bi bi-shield-check" style="color:var(--brand);"></i> Returns, Replacements & Warranty
+          </h3>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>What is Deal India's 7-Day Return Policy?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              We offer a 7-day hassle-free replacement policy. If you receive a damaged, defective, or incorrect product, our team will verify and replace the product within 48 hours at zero extra charge.
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>Are all products genuine with full manufacturer warranty?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              100% Guaranteed. Deal India is an authorized direct retail partner for Samsung, LG, Voltas, Daikin, Whirlpool, IFB, and Panasonic. All items come with original GST tax invoice and manufacturer brand warranty cards.
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>How do I claim brand warranty in case of issues later?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              You can call the official brand toll-free helpline directly using your Deal India GST invoice, OR you can contact our Udaipur service helpline — our team will coordinate technician visits for you!
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin:var(--sp-6) 0;" data-cat="sep">
+
+        <!-- INSTALLATION & SERVICE -->
+        <div class="faq-section-block" data-cat="installation">
+          <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);margin-bottom:var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);">
+            <i class="bi bi-tools" style="color:var(--brand);"></i> Free Demo & Certified Installation
+          </h3>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>Is installation free for Air Conditioners, Washing Machines, and TVs?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              Free basic installation and product demo are included with all TVs, Washing Machines, Refrigerators, and Geysers. Standard AC installation charges apply as per brand guidelines (copper piping & bracket costs if extra).
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>How do I contact a technician for installation or service?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              Upon delivery, an installation request is automatically logged. You can also directly call our certified Udaipur technicians anytime via our <a href="technicians.html" style="color:var(--brand);font-weight:var(--fw-semi);">Call Technicians page</a>.
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin:var(--sp-6) 0;" data-cat="sep">
+
+        <!-- REWARDS & DISCOUNTS -->
+        <div class="faq-section-block" data-cat="rewards">
+          <h3 style="font-size:var(--tx-lg);font-weight:var(--fw-bold);margin-bottom:var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);">
+            <i class="bi bi-gift" style="color:var(--brand);"></i> Reward Points & Loyalty Club
+          </h3>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>How do Deal India Reward Points work?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              For every ₹100 spent at Deal India, you earn 1 Reward Point (1 Point = ₹1). You can redeem your accrued points directly on your next purchase at checkout. Learn more on our <a href="rewards.html" style="color:var(--brand);font-weight:var(--fw-semi);">Reward Points page</a>.
+            </div>
+          </div>
+          <div class="accordion-item mb-3">
+            <button class="accordion-trigger"><span>Where can I find Manoj Ji's product recommendations & buying guides?</span><i class="bi bi-chevron-down accordion-icon"></i></button>
+            <div class="accordion-body">
+              Looking for expert buying advice on which AC, TV, or Fridge to buy? Check out our brand new <a href="expert-salah.html" style="color:var(--brand);font-weight:var(--fw-bold);">Manoj Ji Ki Salah page</a> featuring in-depth written reviews & video buying guides!
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- NEED MORE HELP CTA -->
+      <div style="margin-top:var(--sp-10);background:linear-gradient(135deg, var(--ink) 0%, #1e293b 100%);border-radius:var(--r-xl);padding:var(--sp-8);text-align:center;box-shadow:var(--shadow-xl);border:1px solid rgba(255,255,255,0.1);">
+        <div style="font-size:var(--tx-2xl);font-weight:var(--fw-black);color:#fff;margin-bottom:var(--sp-2);">Still need help?</div>
+        <p style="color:rgba(255,255,255,0.7);margin-bottom:var(--sp-6);max-width:500px;margin-left:auto;margin-right:auto;">
+          Our customer support team and store experts in Udaipur are available to assist you 6 days a week.
+        </p>
+        <div style="display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap;">
+          <a href="https://wa.me/919876543210" class="btn" style="background:#25D366;color:#fff;border:none;height:48px;padding:0 var(--sp-6);border-radius:var(--r-lg);font-weight:var(--fw-bold);" target="_blank">
+            <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+          </a>
+          <a href="tel:+919876543210" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.3);height:48px;padding:0 var(--sp-6);border-radius:var(--r-lg);font-weight:var(--fw-bold);">
+            <i class="bi bi-telephone-fill"></i> Call Helpline
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+function filterCategory(cat) {
+  const blocks = document.querySelectorAll('.faq-section-block');
+  const seps = document.querySelectorAll('[data-cat="sep"]');
+
+  if (cat === 'all') {
+    blocks.forEach(b => b.style.display = '');
+    seps.forEach(s => s.style.display = '');
+  } else {
+    blocks.forEach(b => {
+      b.style.display = b.getAttribute('data-cat') === cat ? '' : 'none';
+    });
+    seps.forEach(s => s.style.display = 'none');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => DI.UI.initAccordions());
+</script>
+</body>
+</html>

@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — Deal India</title>
+  <meta name="description" content="View detailed specifications, features, and pricing for premium electronics at Deal India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <style>
+    /* ── IMAGE LIGHTBOX ─────────────────────────────── */
+    .pd-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .pd-lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .pd-lightbox__inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pd-lightbox__img {
+      max-width: 70vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .pd-lightbox__img.anim-out-left  { opacity: 0; transform: translateX(-50px); }
+    .pd-lightbox__img.anim-out-right { opacity: 0; transform: translateX(50px); }
+    .pd-lightbox__close {
+      position: absolute;
+      top: 20px; right: 24px;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.15s;
+      backdrop-filter: blur(8px);
+    }
+    .pd-lightbox__close:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+    .pd-lightbox__arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1.4rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s;
+      backdrop-filter: blur(8px);
+    }
+    .pd-lightbox__arrow:hover { background: rgba(255,255,255,0.22); }
+    .pd-lightbox__arrow:active { transform: translateY(-50%) scale(0.93); }
+    .pd-lightbox__prev { left: 24px; }
+    .pd-lightbox__next { right: 24px; }
+    .pd-lightbox__counter {
+      position: absolute;
+      bottom: 80px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 99px;
+      backdrop-filter: blur(6px);
+      letter-spacing: 0.04em;
+    }
+    .pd-lightbox__thumbs {
+      position: absolute;
+      bottom: 22px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+    .pd-lightbox__thumb {
+      width: 52px; height: 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+      padding: 3px;
+      opacity: 0.4;
+      cursor: pointer;
+      transition: opacity 0.18s, transform 0.15s, outline 0.15s;
+    }
+    .pd-lightbox__thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .pd-lightbox__thumb:hover { opacity: 0.75; transform: scale(1.08); }
+    .pd-lightbox__thumb.active { opacity: 1; outline: 2.5px solid var(--accent, #0057ff); outline-offset: 2px; }
+
+    /* ── ICON-ONLY CTA BUTTONS ──────────────────────── */
+    .buy-box__ctas-icon {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: var(--sp-4);
+    }
+    .btn-icon-round {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s, box-shadow 0.18s;
+      flex-shrink: 0;
+    }
+    .btn-icon-round:hover { transform: scale(1.1); }
+    .btn-icon-round:active { transform: scale(0.95); }
+    .btn-icon-round--cart {
+      background: var(--accent, #0057FF);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0,87,255,0.38);
+    }
+    .btn-icon-round--cart:hover { background: #0047e0; box-shadow: 0 8px 24px rgba(0,87,255,0.5); }
+    .btn-icon-round--wish {
+      background: var(--surface, #f8fafc);
+      color: var(--ink-2, #475569);
+      border: 1.5px solid var(--border, #e2e8f0);
+    }
+    .btn-icon-round--wish.active {
+      background: rgba(229,62,62,0.1);
+      color: #e53e3e;
+      border-color: rgba(229,62,62,0.35);
+    }
+    /* Tooltip */
+    .btn-icon-round .tip {
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff;
+      font-size: 0.68rem; font-weight: 700;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .btn-icon-round .tip::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: #1e293b;
+    }
+    .btn-icon-round:hover .tip { opacity: 1; }
+
+    /* ── COMPARE BAR ────────────────────────────────── */
+    .pd-compare-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: var(--r-md, 10px);
+      margin-top: 12px;
+    }
+    .pd-compare-bar i { color: var(--accent, #0057ff); font-size: 1.05rem; }
+    .pd-compare-bar label {
+      font-size: var(--tx-sm, 0.875rem);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      flex: 1;
+    }
+    .pd-compare-check {
+      width: 18px; height: 18px;
+      accent-color: var(--accent, #0057ff);
+      cursor: pointer;
+    }
+    .pd-compare-pick-btn {
+      background: var(--accent, #0057FF);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .pd-compare-pick-btn:hover { background: #0047e0; transform: translateY(-1px); }
+
+    /* ── COMPARE PICKER MODAL ───────────────────────── */
+    .pd-picker-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 8000;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s;
+    }
+    .pd-picker-overlay.open { opacity: 1; pointer-events: all; }
+    .pd-picker-modal {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.94);
+      z-index: 8100;
+      background: #fff;
+      border-radius: 16px;
+      width: 640px; max-width: 92vw;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+    }
+    .pd-picker-modal.open { opacity: 1; pointer-events: all; transform: translate(-50%, -50%) scale(1); }
+    .pd-picker-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .pd-picker-title { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+    .pd-picker-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--ink-2); font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+    .pd-picker-close:hover { background: #fee2e2; color: #e53e3e; }
+    .pd-picker-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .pd-picker-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pd-picker-item:hover { border-color: var(--accent); background: var(--accent-bg, #eff3ff); }
+    .pd-picker-item img {
+      width: 54px; height: 54px;
+      object-fit: contain; background: var(--surface);
+      border-radius: 8px; padding: 4px; flex-shrink: 0;
+    }
+    .pd-picker-name { font-size: 0.78rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .pd-picker-price { font-size: 0.73rem; color: var(--accent); font-weight: 700; margin-top: 2px; }
+
+    /* ── DIFF-CATEGORY POPUP ────────────────────────── */
+    .pd-diffcat-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 9100;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .pd-diffcat-overlay.open { opacity: 1; pointer-events: all; }
+    .pd-diffcat-popup {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      z-index: 9200;
+      background: #fff; border-radius: 16px;
+      padding: 36px 28px; text-align: center;
+      max-width: 380px; width: 92vw;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .pd-diffcat-popup.open { opacity: 1; pointer-events: all; transform: translate(-50%, -50%) scale(1); }
+
+    /* ── COMPARE RESULT ─────────────────────────────── */
+    .pd-compare-result {
+      display: none;
+      margin-top: 32px;
+      animation: fadeUp 0.3s ease;
+    }
+    .pd-compare-result.show { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .pd-compare-result__head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .pd-compare-result__title { font-size: 1.05rem; font-weight: 800; }
+    .pd-compare-result__clear {
+      background: none; border: 1px solid var(--border);
+      color: var(--ink-2); border-radius: 8px;
+      padding: 5px 12px; font-size: 0.75rem; cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .pd-compare-result__clear:hover { border-color: #e53e3e; color: #e53e3e; }
+    .pd-mini-table {
+      width: 100%; border-collapse: collapse;
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .pd-mini-table th {
+      background: var(--surface); padding: 10px 14px;
+      font-size: 0.78rem; font-weight: 700; text-align: left;
+      color: var(--ink-2); border-bottom: 1px solid var(--border);
+    }
+    .pd-mini-table td {
+      padding: 10px 14px; font-size: 0.78rem; color: var(--ink);
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    .pd-mini-table tr:last-child td { border-bottom: none; }
+    .pd-mini-table .lbl { font-weight: 600; color: var(--ink-2); background: var(--surface); width: 140px; }
+    .pd-mini-table .win { color: var(--accent); font-weight: 700; background: rgba(0,87,255,0.04); }
+    .pd-compare-full-link {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 12px; padding: 10px 20px;
+      background: var(--accent); color: #fff;
+      border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; transition: background 0.18s;
+    }
+    .pd-compare-full-link:hover { background: #0047e0; }
+
+    /* ── MANOJ VIDEO ────────────────────────────────── */
+    .manoj-yt-wrap {
+      margin-top: 24px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 16/9;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      position: relative;
+      cursor: pointer;
+    }
+    .manoj-yt-wrap iframe {
+      width: 100%; height: 100%; border: none;
+      position: absolute; inset: 0;
+    }
+    /* Facade: thumbnail + play btn shown before iframe loads */
+    .manoj-yt-facade {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+    .manoj-yt-facade::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.3);
+    }
+    .manoj-yt-facade.hidden { opacity: 0; pointer-events: none; }
+    .manoj-yt-play {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #ff0000;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
+      box-shadow: 0 8px 32px rgba(255,0,0,0.55);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .manoj-yt-wrap:hover .manoj-yt-play {
+      transform: scale(1.12);
+      box-shadow: 0 12px 40px rgba(255,0,0,0.7);
+    }
+    .manoj-yt-play i { color: #fff; font-size: 1.8rem; margin-left: 4px; }
+    /* Watch on YouTube button */
+    .manoj-yt-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .manoj-yt-info {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 0.75rem; color: rgba(255,255,255,0.5); font-weight: 600;
+    }
+    .manoj-yt-info i { color: #ff0000; font-size: 1rem; }
+    .btn-watch-yt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      background: #ff0000;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s, transform 0.15s;
+      margin-left: auto;
+    }
+    .btn-watch-yt:hover { background: #cc0000; transform: translateY(-1px); }
+    .btn-watch-yt i { font-size: 1rem; }
+
+    /* ── REVIEWS HORIZONTAL SCROLLVIEW ───────────────── */
+    .reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .reviews-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .reviews-score {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(0,87,255,0.08);
+      padding: 6px 14px;
+      border-radius: 12px;
+      line-height: 1;
+    }
+    .reviews-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .reviews-meta strong {
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .reviews-verified {
+      font-size: 0.78rem;
+      color: var(--success);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .reviews-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .reviews-scroll-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-bg, #fff);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .reviews-scroll-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-view-all-reviews {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-view-all-reviews:hover {
+      background: #0047e0;
+      transform: translateY(-1px);
+    }
+    .reviews-scroll-wrap {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 4px 4px 16px 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0,0,0,0.18) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+    .reviews-scroll-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+    .reviews-scroll-wrap::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.15);
+      border-radius: 10px;
+    }
+    .review-card-item {
+      flex: 0 0 310px;
+      max-width: 310px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--card-bg, #fff);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .review-card-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .review-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .review-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #00a8ff);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .review-user-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .review-user-loc {
+      font-size: 0.72rem;
+      color: var(--ink-3);
+    }
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+    .review-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .review-text {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .btn-see-more-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 0;
+      margin-left: 4px;
+      text-decoration: underline;
+      display: inline;
+    }
+    .btn-see-more-toggle:hover {
+      color: #0047e0;
+    }
+    .review-date {
+      font-size: 0.72rem;
+      color: var(--ink-3);
+      font-weight: 500;
+      margin-top: auto;
+    }
+    .review-card-viewall {
+      flex: 0 0 200px;
+      max-width: 200px;
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
+      padding: 20px;
+      background: rgba(0,87,255,0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .review-card-viewall:hover {
+      background: rgba(0,87,255,0.08);
+      transform: translateY(-2px);
+    }
+    .review-card-viewall-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .review-card-viewall-text {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+    .review-card-viewall-sub {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── IMAGE LIGHTBOX ─────────────────────────────────────────────── -->
+<div class="pd-lightbox" id="pdLightbox" role="dialog" aria-modal="true" aria-label="Image Viewer">
+  <div class="pd-lightbox__inner">
+    <button class="pd-lightbox__close" id="lbClose" title="Close (Esc)">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <button class="pd-lightbox__arrow pd-lightbox__prev" id="lbPrev" title="Previous">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+    <div id="lbImgWrap"></div>
+    <button class="pd-lightbox__arrow pd-lightbox__next" id="lbNext" title="Next">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+    <div class="pd-lightbox__counter" id="lbCounter">1 / 3</div>
+    <div class="pd-lightbox__thumbs" id="lbThumbs"></div>
+  </div>
+</div>
+
+<!-- ─── DIFF-CATEGORY POPUP ───────────────────────────────────────── -->
+<div class="pd-diffcat-overlay" id="diffCatOverlay" onclick="closeDiffCat()"></div>
+<div class="pd-diffcat-popup" id="diffCatPopup">
+  <div style="font-size:3rem;margin-bottom:10px;">⚠️</div>
+  <h3 style="font-size:1.1rem;font-weight:800;color:#0f172a;margin-bottom:8px;">Can't Compare</h3>
+  <p style="font-size:0.875rem;color:#64748b;line-height:1.55;margin-bottom:20px;">
+    These products are from <strong>different categories</strong>. You can only compare products within the same category.
+  </p>
+  <button onclick="closeDiffCat()" style="width:100%;padding:11px;background:#0057ff;color:#fff;border:none;border-radius:9px;font-weight:700;font-size:0.9rem;cursor:pointer;">
+    Got it
+  </button>
+</div>
+
+<!-- ─── COMPARE PICKER MODAL ──────────────────────────────────────── -->
+<div class="pd-picker-overlay" id="pickerOverlay" onclick="closePicker()"></div>
+<div class="pd-picker-modal" id="pickerModal">
+  <div class="pd-picker-head">
+    <span class="pd-picker-title"><i class="bi bi-arrow-left-right" style="margin-right:8px;color:#0057ff;"></i>Choose product to compare</span>
+    <button class="pd-picker-close" onclick="closePicker()"><i class="bi bi-x"></i></button>
+  </div>
+  <div style="margin-bottom:14px; position:relative;">
+    <i class="bi bi-search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--ink-3); font-size:0.9rem;"></i>
+    <input type="text" id="pickerSearchInput" placeholder="Search product name or brand..." style="width:100%; padding:9px 12px 9px 36px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" oninput="filterPickerProducts()">
+  </div>
+  <p style="font-size:0.78rem;color:#64748b;margin-bottom:14px;" id="pickerSubtitle"></p>
+  <div class="pd-picker-grid" id="pickerGrid"></div>
+</div>
+
+<div id="site-header"></div>
+<main>
+  <section class="section-sm">
+    <div class="container">
+      <div class="pd-layout" id="pdLayout"><!-- Rendered by JS --></div>
+
+      <!-- COMPARE RESULT PANEL -->
+      <div class="pd-compare-result" id="pdCompareResult">
+        <div class="pd-compare-result__head">
+          <span class="pd-compare-result__title">Quick Comparison</span>
+          <button class="pd-compare-result__clear" onclick="clearCompare()">
+            <i class="bi bi-x" style="margin-right:3px;"></i>Clear
+          </button>
+        </div>
+        <table class="pd-mini-table" id="pdMiniTable"></table>
+        <a class="pd-compare-full-link" id="pdCompareFullLink" href="compare.html">
+          <i class="bi bi-table"></i> View Full Comparison
+        </a>
+      </div>
+
+      <!-- TABS -->
+      <div style="margin-top: var(--sp-12);">
+        <div class="tab-nav" id="pdTabNav">
+          <button class="tab-btn active" data-tab="tabSpecs">Specifications</button>
+          <button class="tab-btn" data-tab="tabFeatures">Key Features</button>
+          <button class="tab-btn" data-tab="tabReviews">Reviews</button>
+          <button class="tab-btn" data-tab="tabManoj">Manoj Ji Says</button>
+        </div>
+
+        <div class="tab-panel active" id="tabSpecs">
+          <table style="width:100%;border-collapse:collapse;" id="specsTable"></table>
+        </div>
+        <div class="tab-panel" id="tabFeatures">
+          <ul style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3);" id="featuresList"></ul>
+        </div>
+        <div class="tab-panel" id="tabReviews">
+          <div class="reviews-header">
+            <div class="reviews-summary">
+              <span class="reviews-score" id="reviewsScore">4.7★</span>
+              <div class="reviews-meta">
+                <strong id="reviewsCountTitle">Customer Reviews</strong>
+                <span class="reviews-verified"><i class="bi bi-shield-check"></i> 100% Verified Buyers</span>
+              </div>
+            </div>
+            <div class="reviews-actions">
+              <button class="btn-view-all-reviews" id="viewAllReviewsBtn" onclick="goToAllReviews()" style="display:none;">View All</button>
+            </div>
+          </div>
+          <div class="reviews-scroll-wrap" id="reviewsScrollTrack"></div>
+        </div>
+
+        <!-- MANOJ JI SAYS TAB -->
+        <div class="tab-panel" id="tabManoj">
+          <div style="background:var(--ink);border-radius:var(--r-lg);padding:var(--sp-8);color:#fff;">
+            <!-- Manoj header row -->
+            <div style="display:flex;align-items:center;gap:var(--sp-4);margin-bottom:var(--sp-5);">
+              <div style="width:60px;height:60px;font-size:1.5rem;flex-shrink:0;background:linear-gradient(135deg,var(--accent),#0099FF);border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">M</div>
+              <div>
+                <div style="font-size:var(--tx-lg);font-weight:var(--fw-bold);color:#fff;">Manoj Ji</div>
+                <div style="font-size:var(--tx-sm);color:rgba(255,255,255,.5);">Chief Electronics Advisor</div>
+              </div>
+            </div>
+            <!-- Text review -->
+            <div id="manojSalah" style="font-size:var(--tx-base);color:rgba(255,255,255,.75);line-height:var(--lh-normal);margin-bottom:4px;"></div>
+            <!-- YouTube video (facade: click to play inline) -->
+            <div class="manoj-yt-wrap" id="manojYtWrap" onclick="playManojVideo()">
+              <!-- Thumbnail facade -->
+              <div class="manoj-yt-facade" id="manojYtFacade"
+                style="background-image:url('https://img.youtube.com/vi/nt78BdPqFdc/maxresdefault.jpg');">
+                <div class="manoj-yt-play">
+                  <i class="bi bi-play-fill"></i>
+                </div>
+              </div>
+              <!-- iframe injected on play -->
+            </div>
+            <div class="manoj-yt-actions">
+              <div class="manoj-yt-info">
+                <i class="bi bi-youtube"></i>
+                Playing in-page &middot; Manoj Ji's review
+              </div>
+              <a class="btn-watch-yt"
+                href="https://www.youtube.com/watch?v=nt78BdPqFdc"
+                target="_blank" rel="noopener" id="manojYtLink">
+                <i class="bi bi-youtube"></i> Watch on YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RELATED PRODUCTS -->
+      <div style="margin-top:var(--sp-16);">
+        <div class="section-header">
+          <h2 class="section-title">You May Also Like</h2>
+        </div>
+        <div class="product-row" id="relatedProducts"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params  = new URLSearchParams(location.search);
+  const id      = params.get('id') || 'prod-001';
+  const product = DI.getProductById(id);
+  if (!product) { document.getElementById('pdLayout').innerHTML = '<p class="text-ink-3">Product not found.</p>'; return; }
+
+  document.title = `${product.name} — Deal India`;
+  const disc     = DI.getDiscount(product.price, product.mrp);
+  let wlActive   = DI.Cart.wishlist.has(id);
+
+  /* ── Gallery media list (3 views of product image) ── */
+  const gallery = [
+    { src: product.image,              alt: product.name + ' – View 1' },
+    { src: product.image,              alt: product.name + ' – View 2' },
+    { src: product.image,              alt: product.name + ' – View 3' },
+  ];
+
+  /* ── Main layout HTML ─────────────────────────────── */
+  document.getElementById('pdLayout').innerHTML = `
+    <div class="pd-gallery">
+      <div class="pd-main-img" id="pdMainImgWrap" style="cursor:zoom-in;" onclick="openLightbox(window._pdThumb||0)" title="Click to view fullscreen">
+        <img src="${gallery[0].src}" alt="${gallery[0].alt}" id="pdMainImg">
+      </div>
+      <div class="pd-thumbs" id="pdThumbs">
+        ${gallery.map((m,i) => `
+          <div class="pd-thumb${i===0?' active':''}" data-idx="${i}" onclick="selectThumb(${i})">
+            <img src="${m.src}" alt="${m.alt}">
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="buy-box">
+      <div class="buy-box__brand">${product.brand}</div>
+      <h1 class="buy-box__name">${product.name}</h1>
+      <div class="buy-box__rating-row">
+        <span class="product-card__stars" style="font-size:1rem;">${DI.getStars(product.rating)}</span>
+        <span style="font-size:var(--tx-sm);font-weight:var(--fw-semi);">${product.rating}</span>
+        <span style="font-size:var(--tx-sm);color:var(--ink-3);">(${product.reviews} reviews)</span>
+        <span class="badge badge-success ml-2">${product.inStock ? 'In Stock' : 'Out of Stock'}</span>
+      </div>
+
+      <div class="buy-box__price">${DI.formatPrice(product.price)}</div>
+      <div class="buy-box__mrp-row">
+        <span class="buy-box__mrp">MRP ${DI.formatPrice(product.mrp)}</span>
+        <span class="buy-box__save">You save ${DI.formatPrice(product.mrp - product.price)} (${disc}%)</span>
+      </div>
+      <p class="buy-box__emi">EMI starts at <strong>${DI.formatPrice(product.emiStart)}/month</strong> · 0% interest available</p>
+
+      <div class="buy-box__features">
+        <div class="buy-box__feat"><i class="bi bi-check-circle-fill"></i> Free delivery in Udaipur</div>
+        <div class="buy-box__feat"><i class="bi bi-check-circle-fill"></i> Free installation by certified technician</div>
+        <div class="buy-box__feat"><i class="bi bi-check-circle-fill"></i> Brand warranty included</div>
+        <div class="buy-box__feat"><i class="bi bi-check-circle-fill"></i> 7-day hassle-free return</div>
+      </div>
+
+      <!-- ICON-ONLY CTAs -->
+      <div class="buy-box__ctas-icon">
+        <button class="btn-icon-round btn-icon-round--cart" id="cartBtn"
+          onclick="DI.Cart.add('${product.id}');"
+          title="Add to Cart" aria-label="Add to Cart">
+          <i class="bi bi-bag-plus-fill"></i>
+          <span class="tip">Add to Cart</span>
+        </button>
+        <button class="btn-icon-round btn-icon-round--wish${wlActive?' active':''}" id="wlBtn"
+          onclick="handleWishlist()" aria-label="Save to Wishlist">
+          <i class="bi bi-heart${wlActive?'-fill':''}"></i>
+          <span class="tip" id="wlTip">${wlActive?'Saved':'Save'}</span>
+        </button>
+      </div>
+
+      <div class="buy-box__delivery">
+        <i class="bi bi-truck"></i>
+        <div>
+          <strong>Free Delivery</strong> expected within 1–2 business days to Udaipur.<br>
+          <span style="font-size:var(--tx-xs);">Also available: Same-day delivery (order before 2 PM).</span>
+        </div>
+      </div>
+
+      <!-- COMPARE BAR -->
+      <div class="pd-compare-bar">
+        <i class="bi bi-arrow-left-right"></i>
+        <label for="compareChk">Compare this product</label>
+        <input type="checkbox" class="pd-compare-check" id="compareChk" onchange="onCompareToggle(this)">
+        <button class="pd-compare-pick-btn" onclick="openPicker()">
+          <i class="bi bi-plus-lg"></i> Add Another
+        </button>
+      </div>
+    </div>
+  `;
+
+  /* ── Thumb track ──────────────────────────────────── */
+  window._pdThumb = 0;
+  window.selectThumb = (idx) => {
+    window._pdThumb = idx;
+    document.getElementById('pdMainImg').src = gallery[idx].src;
+    document.querySelectorAll('.pd-thumb').forEach((t,i) => t.classList.toggle('active', i===idx));
+  };
+
+  /* ── Wishlist ─────────────────────────────────────── */
+  window.handleWishlist = () => {
+    const added = DI.Cart.wishlist.toggle(product.id);
+    const btn = document.getElementById('wlBtn');
+    if (btn) {
+      btn.innerHTML = `<i class="bi bi-heart${added?'-fill':''}"></i><span class="tip" id="wlTip">${added?'Saved':'Save'}</span>`;
+      btn.classList.toggle('active', added);
+    }
+  };
+
+  /* ════════════════════════════════════════════════════
+     LIGHTBOX
+  ════════════════════════════════════════════════════ */
+  let lbIdx = 0;
+  const lightbox = document.getElementById('pdLightbox');
+  const lbWrap   = document.getElementById('lbImgWrap');
+  const lbCtr    = document.getElementById('lbCounter');
+  const lbThumbs = document.getElementById('lbThumbs');
+
+  function lbRender(idx, dir) {
+    lbIdx = ((idx % gallery.length) + gallery.length) % gallery.length;
+
+    // Animate out old image
+    const oldImg = lbWrap.querySelector('img');
+    if (oldImg && dir) {
+      oldImg.classList.add(dir === 'left' ? 'anim-out-left' : 'anim-out-right');
+      setTimeout(() => oldImg.remove(), 190);
+    } else if (oldImg) {
+      oldImg.remove();
+    }
+
+    // Create new image
+    const delay = (dir && oldImg) ? 200 : 0;
+    setTimeout(() => {
+      const img = document.createElement('img');
+      img.className = 'pd-lightbox__img';
+      img.src = gallery[lbIdx].src;
+      img.alt = gallery[lbIdx].alt;
+      lbWrap.appendChild(img);
+    }, delay);
+
+    // Counter
+    lbCtr.textContent = `${lbIdx + 1} / ${gallery.length}`;
+
+    // Thumb strip
+    lbThumbs.innerHTML = gallery.map((m,i) => `
+      <div class="pd-lightbox__thumb${i===lbIdx?' active':''}" onclick="lbGo(${i})">
+        <img src="${m.src}" alt="thumb ${i+1}">
+      </div>`).join('');
+
+    // Arrows visibility
+    document.getElementById('lbPrev').style.display = gallery.length > 1 ? 'flex' : 'none';
+    document.getElementById('lbNext').style.display = gallery.length > 1 ? 'flex' : 'none';
+  }
+
+  window.openLightbox = (startIdx = 0) => {
+    lbRender(startIdx, null);
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+  window.lbGo = (idx) => { lbRender(idx, idx > lbIdx ? 'left' : 'right'); };
+
+  document.getElementById('lbClose').onclick = closeLightbox;
+  document.getElementById('lbPrev').onclick  = () => lbRender(lbIdx - 1, 'right');
+  document.getElementById('lbNext').onclick  = () => lbRender(lbIdx + 1, 'left');
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.classList.contains('pd-lightbox__inner')) closeLightbox();
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  lbRender(lbIdx - 1, 'right');
+    if (e.key === 'ArrowRight') lbRender(lbIdx + 1, 'left');
+  });
+
+  /* ════════════════════════════════════════════════════
+     COMPARE FEATURE
+  ════════════════════════════════════════════════════ */
+
+  window.onCompareToggle = (chk) => {
+    if (chk.checked) {
+      if (!DI.Cart.compare.has(product.id)) {
+        DI.Cart.compare.toggle(product.id, true);
+      }
+      openPicker();
+    } else {
+      clearCompare();
+    }
+  };
+
+  window.openPicker = () => {
+    const sInput = document.getElementById('pickerSearchInput');
+    if (sInput) sInput.value = '';
+    filterPickerProducts();
+
+    document.getElementById('pickerOverlay').classList.add('open');
+    document.getElementById('pickerModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.filterPickerProducts = () => {
+    const q = (document.getElementById('pickerSearchInput')?.value || '').toLowerCase().trim();
+    const currentCompareList = DI.Cart.compare.get();
+    
+    let sameCat = DI.products.filter(p => p.category === product.category && p.id !== product.id);
+    if (q) {
+      sameCat = sameCat.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q));
+    }
+
+    const subtitleEl = document.getElementById('pickerSubtitle');
+    if (subtitleEl) {
+      subtitleEl.textContent = `${sameCat.length} product${sameCat.length !== 1 ? 's' : ''} found in "${product.categoryName}"`;
+    }
+
+    const gridEl = document.getElementById('pickerGrid');
+    if (!gridEl) return;
+
+    if (!sameCat.length) {
+      gridEl.innerHTML = '<p style="color:#64748b;font-size:0.85rem;grid-column:1/-1;padding:12px 0;">No matching products found in this category.</p>';
+      return;
+    }
+
+    gridEl.innerHTML = sameCat.map(p => {
+      const isSelected = currentCompareList.includes(p.id);
+      return `
+        <div class="pd-picker-item ${isSelected ? 'selected' : ''}" onclick="selectCompare('${p.id}')" style="${isSelected ? 'border-color:var(--accent); background:var(--accent-bg);' : ''}">
+          <img src="${p.image}" alt="${p.name}">
+          <div style="flex:1; min-width:0;">
+            <div class="pd-picker-name">${p.name}</div>
+            <div class="pd-picker-price">${DI.formatPrice(p.price)}</div>
+          </div>
+          ${isSelected ? '<span style="color:var(--accent); font-size:0.85rem; font-weight:700;"><i class="bi bi-check-circle-fill"></i></span>' : ''}
+        </div>`;
+    }).join('');
+  };
+
+  window.closePicker = () => {
+    document.getElementById('pickerOverlay').classList.remove('open');
+    document.getElementById('pickerModal').classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  window.selectCompare = (pid) => {
+    const picked = DI.getProductById(pid);
+    if (!picked) return;
+    if (picked.category !== product.category) {
+      closePicker();
+      openDiffCat();
+      return;
+    }
+
+    // Ensure current page product is in comparison (silently)
+    if (!DI.Cart.compare.has(product.id)) {
+      DI.Cart.compare.toggle(product.id, true);
+    }
+
+    // Toggle target product (normal toast will trigger here)
+    DI.Cart.compare.toggle(pid, false);
+
+    document.getElementById('compareChk').checked = true;
+    closePicker();
+    renderCompareResult();
+  };
+
+  function renderCompareResult() {
+    let compareIds = DI.Cart.compare.get();
+    
+    // Filter compare list to only include products from current category
+    const validProds = compareIds.map(id => DI.getProductById(id)).filter(Boolean);
+    const catProds = validProds.filter(p => p.category === product.category);
+
+    if (catProds.length < 2) {
+      document.getElementById('pdCompareResult').classList.remove('show');
+      return;
+    }
+
+    // Gather specs from up to 3 products
+    const allKeys = [...new Set(catProds.flatMap(p => Object.keys(p.specs || {})))].slice(0, 8);
+
+    let ths = `<th class="lbl">Specification</th>`;
+    catProds.forEach(p => {
+      const isCurrent = p.id === product.id;
+      ths += `
+        <th style="font-size:0.78rem; font-weight:700; background:var(--surface); padding:10px 14px; border-bottom:1px solid var(--border); text-align:left; ${isCurrent ? 'color:var(--accent);' : ''}">
+          ${isCurrent ? '<strong>(This Product)</strong><br>' : ''}${p.name}
+        </th>`;
+    });
+
+    let trPrice = `<tr><td class="lbl">Price</td>`;
+    const minPrice = Math.min(...catProds.map(p => p.price));
+    catProds.forEach(p => {
+      const isMin = p.price === minPrice;
+      trPrice += `<td class="${isMin ? 'win' : ''}">${DI.formatPrice(p.price)}${isMin ? ' ⭐' : ''}</td>`;
+    });
+    trPrice += `</tr>`;
+
+    let trRating = `<tr><td class="lbl">Rating</td>`;
+    const maxRating = Math.max(...catProds.map(p => p.rating));
+    catProds.forEach(p => {
+      const isMax = p.rating === maxRating;
+      trRating += `<td class="${isMax ? 'win' : ''}">${p.rating} ★</td>`;
+    });
+    trRating += `</tr>`;
+
+    let specRows = allKeys.map(k => {
+      let rowHtml = `<tr><td class="lbl">${k}</td>`;
+      catProds.forEach(p => {
+        rowHtml += `<td>${(p.specs && p.specs[k]) ? p.specs[k] : '—'}</td>`;
+      });
+      rowHtml += `</tr>`;
+      return rowHtml;
+    }).join('');
+
+    document.getElementById('pdMiniTable').innerHTML = `
+      <thead><tr>${ths}</tr></thead>
+      <tbody>
+        ${trPrice}
+        ${trRating}
+        ${specRows}
+      </tbody>`;
+
+    const activeIds = catProds.map(p => p.id).join(',');
+    document.getElementById('pdCompareFullLink').href = `compare.html?ids=${activeIds}`;
+
+    const panel = document.getElementById('pdCompareResult');
+    panel.classList.add('show');
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+  }
+
+  window.clearCompare = () => {
+    DI.Cart.compare.clear();
+    document.getElementById('pdCompareResult').classList.remove('show');
+    document.getElementById('compareChk').checked = false;
+  };
+
+  /* ── Diff-category popup ──────────────────────────── */
+  window.openDiffCat = () => {
+    document.getElementById('diffCatOverlay').classList.add('open');
+    document.getElementById('diffCatPopup').classList.add('open');
+  };
+  window.closeDiffCat = () => {
+    document.getElementById('diffCatOverlay').classList.remove('open');
+    document.getElementById('diffCatPopup').classList.remove('open');
+  };
+
+  /* ════════════════════════════════════════════════════
+     SPECS / FEATURES / REVIEWS / MANOJ
+  ════════════════════════════════════════════════════ */
+  document.getElementById('specsTable').innerHTML =
+    Object.entries(product.specs).map(([k,v],i) => `
+      <tr style="background:${i%2===0?'var(--surface)':'var(--white)'}">
+        <td style="padding:var(--sp-3) var(--sp-4);font-size:var(--tx-sm);font-weight:var(--fw-semi);color:var(--ink-2);width:200px;">${k}</td>
+        <td style="padding:var(--sp-3) var(--sp-4);font-size:var(--tx-sm);color:var(--ink);">${v}</td>
+      </tr>`).join('');
+
+  document.getElementById('featuresList').innerHTML = product.features.map(f => `
+    <li style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--tx-sm);color:var(--ink-2);">
+      <i class="bi bi-check-circle-fill" style="color:var(--success);flex-shrink:0;"></i>${f}
+    </li>`).join('');
+
+  /* ── Reviews Horizontal Scrollview ────────────────── */
+  const productReviews = [
+    { name: 'Priya Sharma', initials: 'PS', location: 'Hiran Magri, Udaipur', rating: 5, date: '4 Aug 2026', title: 'Exceptional Quality!', text: 'Super happy with this product. Delivery was prompt in Udaipur and technician installed it seamlessly on the very same day. The picture quality and sound performance exceed expectations for this price range. Highly recommend purchasing from Deal India for authentic products.' },
+    { name: 'Ravi Kumar', initials: 'RK', location: 'Pratap Nagar, Udaipur', rating: 5, date: '28 Jul 2026', title: 'Value for Money', text: 'Great performance and build quality. Manoj Ji’s recommendation was 100% accurate.' },
+    { name: 'Anita Mehta', initials: 'AM', location: 'Sector 4, Udaipur', rating: 4, date: '15 Jul 2026', title: 'Very Satisfied', text: 'Working flawlessly for 2 weeks now. Sound and picture quality are crisp. Fast delivery with prompt technician setup in Sector 4.' },
+    { name: 'Vikram Singh', initials: 'VS', location: 'Panchwati, Udaipur', rating: 5, date: '2 Jul 2026', title: 'Best Purchase of 2026', text: 'Deal India pricing was lower than Amazon/Flipkart. Highly recommend buying locally from Udaipur store for genuine warranty and peace of mind!' },
+    { name: 'Sunita Jain', initials: 'SJ', location: 'Shobhagpura, Udaipur', rating: 5, date: '21 Jun 2026', title: 'Superb Service', text: 'Installation technician arrived within 2 hours of delivery. Amazing customer experience.' }
+  ];
+
+  const reviewsScoreEl = document.getElementById('reviewsScore');
+  const reviewsCountTitleEl = document.getElementById('reviewsCountTitle');
+  const viewAllBtn = document.getElementById('viewAllReviewsBtn');
+  const track = document.getElementById('reviewsScrollTrack');
+
+  if (reviewsScoreEl) reviewsScoreEl.textContent = `${product.rating}★`;
+  if (reviewsCountTitleEl) reviewsCountTitleEl.textContent = `8 Verified Reviews`;
+
+  window.toggleReviewText = (prefix, idx, trunc, full) => {
+    const textEl = document.getElementById(`${prefix}Text_${idx}`);
+    if (!textEl) return;
+    const isExpanded = textEl.dataset.expanded === 'true';
+    if (isExpanded) {
+      textEl.dataset.expanded = 'false';
+      textEl.innerHTML = `${trunc} <button class="btn-see-more-toggle" onclick="toggleReviewText('${prefix}', ${idx}, \`${trunc.replace(/`/g, '\\`')}\`, \`${full.replace(/`/g, '\\`')}\`)">See More</button>`;
+    } else {
+      textEl.dataset.expanded = 'true';
+      textEl.innerHTML = `${full} <button class="btn-see-more-toggle" onclick="toggleReviewText('${prefix}', ${idx}, \`${trunc.replace(/`/g, '\\`')}\`, \`${full.replace(/`/g, '\\`')}\`)">See Less</button>`;
+    }
+  };
+
+  function renderReviewTextHtml(text, idx, prefix = 'pdRev') {
+    const limit = 110;
+    if (text.length <= limit) {
+      return `<div class="review-text">${text}</div>`;
+    }
+    const truncated = text.slice(0, limit).trim() + '...';
+    const safeTrunc = truncated.replace(/`/g, '\\`');
+    const safeFull = text.replace(/`/g, '\\`');
+    return `
+      <div class="review-text" id="${prefix}Text_${idx}" data-expanded="false">
+        ${truncated} <button class="btn-see-more-toggle" onclick="toggleReviewText('${prefix}', ${idx}, \`${safeTrunc}\`, \`${safeFull}\`)">See More</button>
+      </div>
+    `;
+  }
+
+  function renderReviewsList() {
+    if (!track) return;
+    const totalCount = 8; // Total reviews count
+    const limit = 5;
+
+    if (viewAllBtn) {
+      if (totalCount > limit) {
+        viewAllBtn.style.display = 'inline-flex';
+        viewAllBtn.textContent = 'View All';
+      } else {
+        viewAllBtn.style.display = 'none';
+      }
+    }
+
+    // Render 5 reviews in horizontal scroll
+    const itemsToRender = productReviews.slice(0, limit);
+
+    track.innerHTML = itemsToRender.map((r, i) => `
+      <div class="review-card-item">
+        <div>
+          <div class="review-card-top">
+            <div class="review-user">
+              <div class="review-avatar">${r.initials}</div>
+              <div>
+                <div class="review-user-name">${r.name}</div>
+                <div class="review-user-loc"><i class="bi bi-geo-alt-fill"></i> ${r.location}</div>
+              </div>
+            </div>
+            <div class="review-stars">${'★'.repeat(r.rating)}</div>
+          </div>
+          <div class="review-title">${r.title}</div>
+          ${renderReviewTextHtml(r.text, i, 'pdRev')}
+        </div>
+        <div class="review-date"><i class="bi bi-check-circle-fill" style="color:var(--success);"></i> Verified Buyer &middot; ${r.date}</div>
+      </div>
+    `).join('');
+  }
+
+  window.scrollReviews = (dir) => {
+    if (track) track.scrollBy({ left: dir * 330, behavior: 'smooth' });
+  };
+
+  window.goToAllReviews = () => {
+    window.location.href = `reviews.html?id=${product.id}`;
+  };
+
+  renderReviewsList();
+
+  document.getElementById('manojSalah').innerHTML = `
+    <p>This ${product.categoryName.slice(0,-1).toLowerCase()} is one of my personal recommendations for 2026.
+    ${product.brand} has maintained excellent build quality and the after-sales service is strong.</p>
+    <br>
+    <p>Key things to look for: energy efficiency rating, warranty terms, and installation requirements.
+    This model scores well on all three. At ${DI.formatPrice(product.price)}, it offers great value considering the MRP of ${DI.formatPrice(product.mrp)}.</p>
+    <br>`;
+
+  /* ── Related products ─────────────────────────────── */
+  const related = DI.products.filter(p => p.category === product.category && p.id !== product.id).slice(0,4);
+  document.getElementById('relatedProducts').innerHTML = related.map(p => DI.UI.buildProductCard(p)).join('');
+
+  /* ── Init compare state ────────────────────────────── */
+  if (DI.Cart.compare.has(product.id)) {
+    const chk = document.getElementById('compareChk');
+    if (chk) chk.checked = true;
+    renderCompareResult();
+  }
+
+  /* ── Init tabs ────────────────────────────────────── */
+  DI.UI.initTabs();
+
+  /* ════════════════════════════════════════════════════
+     MANOJ VIDEO PLAYER
+  ════════════════════════════════════════════════════ */
+  const YT_VIDEO_ID = 'nt78BdPqFdc'; // Sample video — swap for real review ID
+
+  window.playManojVideo = () => {
+    const wrap   = document.getElementById('manojYtWrap');
+    const facade = document.getElementById('manojYtFacade');
+    if (!wrap || wrap.querySelector('iframe')) return; // already loaded
+
+    // On file:// protocol YouTube embedding is blocked by the browser.
+    // Open the video in the same tab so it actually plays.
+    if (window.location.protocol === 'file:') {
+      window.location.href = `https://www.youtube.com/watch?v=${YT_VIDEO_ID}`;
+      return;
+    }
+
+    // On a hosted server: inject iframe with autoplay — plays inline
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`;
+    iframe.title = "Manoj Ji's Product Review Video";
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+
+    // Graceful fallback if embedding is blocked (Error 153)
+    iframe.addEventListener('error', () => {
+      window.open(`https://www.youtube.com/watch?v=${YT_VIDEO_ID}`, '_blank');
+    });
+
+    wrap.appendChild(iframe);
+
+    // Fade out the facade thumbnail
+    facade.classList.add('hidden');
+    setTimeout(() => facade.remove(), 320);
+
+    // Remove onclick so further clicks go to the iframe
+    wrap.onclick = null;
+    wrap.style.cursor = 'default';
+  };
+});
+</script>
+</body>
+</html>

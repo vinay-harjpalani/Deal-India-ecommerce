@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — Deal India</title>
+  <meta name="description" content="View detailed specifications, features, and pricing for premium electronics at Deal India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+<main>
+  <section class="section-sm">
+    <div class="container">
+      <div class="pd-layout" id="pdLayout">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- TABS: Specs / About / Reviews -->
+      <div style="margin-top: var(--sp-12);">
+        <div class="tab-nav" id="pdTabNav">
+          <button class="tab-btn active" data-tab="tabSpecs">Specifications</button>
+          <button class="tab-btn" data-tab="tabFeatures">Key Features</button>
+          <button class="tab-btn" data-tab="tabReviews">Reviews</button>
+          <button class="tab-btn" data-tab="tabManoj">Manoj Ji Says</button>
+        </div>
+
+        <div class="tab-panel active" id="tabSpecs">
+          <table style="width:100%;border-collapse:collapse;" id="specsTable"></table>
+        </div>
+
+        <div class="tab-panel" id="tabFeatures">
+          <ul style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3);" id="featuresList"></ul>
+        </div>
+
+        <div class="tab-panel" id="tabReviews">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);" id="reviewsGrid">
+            <!-- Mock reviews -->
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tabManoj">
+          <div style="background:var(--ink);border-radius:var(--r-lg);padding:var(--sp-8);color:#fff;">
+            <div style="display:flex;align-items:center;gap:var(--sp-4);margin-bottom:var(--sp-5);">
+              <div class="manoj-avatar" style="width:60px;height:60px;font-size:1.5rem;flex-shrink:0;background:linear-gradient(135deg,var(--accent),#0099FF);border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">M</div>
+              <div>
+                <div style="font-size:var(--tx-lg);font-weight:var(--fw-bold);color:#fff;">Manoj Ji</div>
+                <div style="font-size:var(--tx-sm);color:rgba(255,255,255,.5);">Chief Electronics Advisor</div>
+              </div>
+            </div>
+            <div id="manojSalah" style="font-size:var(--tx-base);color:rgba(255,255,255,.75);line-height:var(--lh-normal);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RELATED PRODUCTS -->
+      <div style="margin-top:var(--sp-16);">
+        <div class="section-header">
+          <h2 class="section-title">You May Also Like</h2>
+        </div>
+        <div class="product-row" id="relatedProducts"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || 'prod-001';
+  const product = DI.getProductById(id);
+  if (!product) { document.getElementById('pdLayout').innerHTML = '<p class="text-ink-3">Product not found.</p>'; return; }
+
+  document.title = `${product.name} — Deal India`;
+  const disc = DI.getDiscount(product.price, product.mrp);
+  const wlActive = DI.Cart.wishlist.has(id);
+
+  // Main layout
+  document.getElementById('pdLayout').innerHTML = `
+    <div class="pd-gallery">
+      <div class="pd-main-img"><img src="${product.image}" alt="${product.name}" id="pdMainImg"></div>
+      <div class="pd-thumbs">
+        <div class="pd-thumb active"><img src="${product.image}" alt="View 1"></div>
+        <div class="pd-thumb"><img src="${product.image}" alt="View 2"></div>
+        <div class="pd-thumb"><img src="${product.image}" alt="View 3"></div>
+      </div>
+    </div>
+
+    <div class="buy-box">
+      <div class="buy-box__brand">${product.brand}</div>
+      <h1 class="buy-box__name">${product.name}</h1>
+      <div class="buy-box__rating-row">
+        <span class="product-card__stars" style="font-size:1rem;">${DI.getStars(product.rating)}</span>
+        <span style="font-size:var(--tx-sm);font-weight:var(--fw-semi);">${product.rating}</span>
+        <span style="font-size:var(--tx-sm);color:var(--ink-3);">(${product.reviews} reviews)</span>
+        <span class="badge badge-success ml-2">${product.inStock ? 'In Stock' : 'Out of Stock'}</span>
+      </div>
+
+      <div class="buy-box__price">${DI.formatPrice(product.price)}</div>
+      <div class="buy-box__mrp-row">
+        <span class="buy-box__mrp">MRP ${DI.formatPrice(product.mrp)}</span>
+        <span class="buy-box__save">You save ${DI.formatPrice(product.mrp - product.price)} (${disc}%)</span>
+      </div>
+      <p class="buy-box__emi">EMI starts at <strong>${DI.formatPrice(product.emiStart)}/month</strong> · 0% interest available</p>
+
+      <div class="buy-box__features">
+        <div class="buy-box__feat"><i class="bi bi-check-circle-fill"></i> Free delivery in Udaipur</div>
+        <div class="buy-box__feat"><i class="bi bi-check-circle-fill"></i> Free installation by certified technician</div>
+        <div class="buy-box__feat"><i class="bi bi-check-circle-fill"></i> Brand warranty included</div>
+        <div class="buy-box__feat"><i class="bi bi-check-circle-fill"></i> 7-day hassle-free return</div>
+      </div>
+
+      <div class="buy-box__ctas">
+        <button class="btn btn-primary btn-lg btn-block" onclick="DI.Cart.add('${product.id}')">
+          <i class="bi bi-bag-plus"></i> Add to Cart
+        </button>
+        <button class="btn btn-ghost btn-lg btn-block${wlActive ? ' btn-danger' : ''}" id="wlBtn" onclick="handleWishlist()">
+          <i class="bi bi-heart${wlActive ? '-fill' : ''}"></i> ${wlActive ? 'Saved' : 'Save'}
+        </button>
+      </div>
+
+      <div class="buy-box__delivery">
+        <i class="bi bi-truck"></i>
+        <div>
+          <strong>Free Delivery</strong> expected within 1–2 business days to Udaipur.<br>
+          <span style="font-size:var(--tx-xs);">Also available: Same-day delivery (order before 2 PM).</span>
+        </div>
+      </div>
+
+      <div class="buy-box__delivery" style="margin-top:var(--sp-3);">
+        <i class="bi bi-arrow-left-right"></i>
+        <div>
+          <button onclick="DI.Cart.compare.toggle('${product.id}');DI.UI.toast('<i class=\'bi bi-arrow-left-right\'></i> Added to compare');" style="background:none;border:none;cursor:pointer;font-family:var(--font);font-size:var(--tx-sm);color:var(--accent);">+ Add to Compare</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Thumb click
+  document.querySelectorAll('.pd-thumb').forEach(th => {
+    th.addEventListener('click', () => {
+      document.querySelectorAll('.pd-thumb').forEach(t => t.classList.remove('active'));
+      th.classList.add('active');
+    });
+  });
+
+  // Wishlist toggle
+  window.handleWishlist = () => {
+    const added = DI.Cart.wishlist.toggle(product.id);
+    const btn = document.getElementById('wlBtn');
+    if (btn) {
+      btn.innerHTML = `<i class="bi bi-heart${added ? '-fill' : ''}"></i> ${added ? 'Saved' : 'Save'}`;
+      btn.classList.toggle('btn-danger', added);
+    }
+  };
+
+  // Specs table
+  const specsTable = document.getElementById('specsTable');
+  specsTable.innerHTML = Object.entries(product.specs).map(([ k, v ], i) => `
+    <tr style="background:${i%2===0?'var(--surface)':'var(--white)'}">
+      <td style="padding:var(--sp-3) var(--sp-4);font-size:var(--tx-sm);font-weight:var(--fw-semi);color:var(--ink-2);width:200px;">${k}</td>
+      <td style="padding:var(--sp-3) var(--sp-4);font-size:var(--tx-sm);color:var(--ink);">${v}</td>
+    </tr>`).join('');
+
+  // Features
+  document.getElementById('featuresList').innerHTML = product.features.map(f => `
+    <li style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--tx-sm);color:var(--ink-2);">
+      <i class="bi bi-check-circle-fill" style="color:var(--success);flex-shrink:0;"></i>${f}
+    </li>`).join('');
+
+  // Reviews (mock)
+  const names = ['Priya S.', 'Ravi K.', 'Anita M.'];
+  document.getElementById('reviewsGrid').innerHTML = names.map((n,i) => `
+    <div style="border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-2);">
+        <strong style="font-size:var(--tx-sm);">${n}</strong>
+        <span style="color:var(--gold);font-size:.75rem;">${'★'.repeat(4+Math.round(Math.random()))}</span>
+      </div>
+      <p style="font-size:var(--tx-sm);color:var(--ink-2);line-height:var(--lh-normal);">Great product! Delivery was fast and installation was done perfectly. Highly recommend Deal India.</p>
+    </div>`).join('');
+
+  // Manoj says
+  document.getElementById('manojSalah').innerHTML = `
+    <p>This ${product.categoryName.slice(0,-1).toLowerCase()} is one of my personal recommendations for 2026. 
+    ${product.brand} has maintained excellent build quality and the after-sales service is strong.</p>
+    <br>
+    <p>Key things to look for: energy efficiency rating, warranty terms, and installation requirements. 
+    This model scores well on all three. At ${DI.formatPrice(product.price)}, it offers great value considering the MRP of ${DI.formatPrice(product.mrp)}.</p>`;
+
+  // Related products
+  const related = DI.products.filter(p => p.category === product.category && p.id !== product.id).slice(0,4);
+  document.getElementById('relatedProducts').innerHTML = related.map(p => DI.UI.buildProductCard(p)).join('');
+
+  // Init tabs
+  DI.UI.initTabs();
+});
+</script>
+</body>
+</html>

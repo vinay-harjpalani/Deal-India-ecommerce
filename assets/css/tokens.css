@@ -1,0 +1,91 @@
+/* ============================================================
+   DEAL INDIA — DESIGN TOKENS
+   Single source of truth for all design decisions
+   ============================================================ */
+
+:root {
+  /* ─── COLORS ─────────────────────────────────────── */
+  --white:          #FFFFFF;
+  --surface:        #F7F7F8;
+  --surface-2:      #EFEFEF;
+
+  --ink:            #0D0D0D;
+  --ink-2:          #4B4B4B;
+  --ink-3:          #9B9B9B;
+
+  --accent:         #0057FF;
+  --accent-h:       #003FCC;
+  --accent-bg:      #EEF3FF;
+
+  --danger:         #E53E3E;
+  --danger-bg:      #FFF5F5;
+  --success:        #18A854;
+  --success-bg:     #F0FFF4;
+  --gold:           #F59E0B;
+
+  --border:         #E8E8E8;
+  --footer-bg:      #0D0D0D;
+
+  /* ─── TYPOGRAPHY ─────────────────────────────────── */
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --tx-xs:   0.75rem;
+  --tx-sm:   0.875rem;
+  --tx-base: 0.9375rem;
+  --tx-lg:   1.125rem;
+  --tx-xl:   1.25rem;
+  --tx-2xl:  1.5rem;
+  --tx-3xl:  1.875rem;
+  --tx-4xl:  2.25rem;
+
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semi:   600;
+  --fw-bold:   700;
+  --fw-black:  800;
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.3;
+  --lh-normal: 1.65;
+
+  /* ─── SPACING ────────────────────────────────────── */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+
+  /* ─── RADIUS ─────────────────────────────────────── */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   14px;
+  --r-xl:   20px;
+  --r-full: 999px;
+
+  /* ─── SHADOWS ────────────────────────────────────── */
+  --sh-xs:  0 1px 2px rgba(0,0,0,.05);
+  --sh-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --sh-md:  0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --sh-lg:  0 8px 24px rgba(0,0,0,.10), 0 4px 8px rgba(0,0,0,.04);
+  --sh-xl:  0 20px 48px rgba(0,0,0,.12);
+  --sh-accent: 0 4px 20px rgba(0,87,255,.25);
+
+  /* ─── MOTION ─────────────────────────────────────── */
+  --ease:       cubic-bezier(0.16,1,0.3,1);
+  --dur-fast:   150ms;
+  --dur-base:   220ms;
+  --dur-slow:   360ms;
+
+  /* ─── LAYOUT ─────────────────────────────────────── */
+  --max-w:    1280px;
+  --topbar-h: 40px;
+  --header-h: 72px;
+  --navbar-h: 52px;
+}

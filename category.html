@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Categories — Deal India</title>
+  <meta name="description" content="Browse all electronics categories at Deal India. Find TVs, ACs, Refrigerators, Washing Machines and more with expert advice.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+<main>
+
+  <section class="section" style="padding-top: var(--sp-6);">
+    <div class="container">
+
+      <!-- MOBILE FILTER OVERLAY BACKDROP -->
+      <div class="filter-drawer-overlay" id="filterDrawerOverlay"></div>
+
+      <!-- VIEW 1: CATEGORIES GRID VIEW (DEFAULT WHEN NO CATEGORY SELECTED) -->
+      <div id="categoriesView" style="display: none;">
+        <div class="cat-page-header">
+          <div class="cat-page-title-wrap">
+            <div>
+              <h1 class="cat-page-title">Explore Categories</h1>
+              <p class="cat-page-subtitle">Select a category to view models, top brand deals, and expert recommendations in Udaipur.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-cards-grid" id="catCardsGrid"></div>
+      </div>
+
+      <!-- VIEW 2: PRODUCTS VIEW (SHOWN WHEN A CATEGORY OR FILTER IS ACTIVE) -->
+      <div id="productsView" style="display: none;">
+
+        <!-- Active Category Header Banner -->
+        <div class="cat-active-banner" id="catActiveBanner">
+          <div class="cat-active-info">
+            <div class="cat-active-icon" id="catActiveIcon">📺</div>
+            <div>
+              <h2 class="cat-active-title" id="catActiveTitle">All Products</h2>
+              <div class="cat-active-sub" id="catActiveSub">Browsing electronics catalogue with live filter updates</div>
+            </div>
+          </div>
+          <button class="btn-back-cats" id="btnBackToCats">
+            <i class="bi bi-grid-fill"></i> All Categories
+          </button>
+        </div>
+
+        <div class="cat-page-layout">
+
+          <!-- FILTER SIDEBAR -->
+          <aside class="filter-sidebar" id="filterSidebar">
+            <div class="filter-head">
+              <span>Filters</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="btn btn-ghost btn-sm" id="clearFilters">Clear All</button>
+                <button class="filter-close-btn" id="closeMobileFilterBtn" aria-label="Close Filters">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-label">Category</div>
+              <div id="categoryFilters"></div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-label">Brand</div>
+              <div id="brandFilters"></div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-label">Price Range</div>
+              <input type="range" id="priceRange" min="5000" max="200000" value="200000" step="1000">
+              <div class="filter-price-values">
+                <span>₹5,000</span>
+                <span id="priceRangeVal">₹2,00,000</span>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-label">Minimum Rating</div>
+              <div id="ratingFilters">
+                <label class="form-check"><input type="radio" name="rating" value="4"> <label>4★ & above</label></label>
+                <label class="form-check"><input type="radio" name="rating" value="3"> <label>3★ & above</label></label>
+                <label class="form-check"><input type="radio" name="rating" value="0" checked> <label>All Ratings</label></label>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-label">Special Filters</div>
+              <label class="form-check"><input type="checkbox" id="filterDeals"> <label>Today's Deals Only</label></label>
+              <label class="form-check"><input type="checkbox" id="filterInStock"> <label>In Stock Only</label></label>
+            </div>
+
+            <div class="filter-mobile-footer">
+              <button class="btn btn-primary w-full" id="applyMobileFilterBtn">Apply Filters</button>
+            </div>
+          </aside>
+
+          <!-- PRODUCTS AREA -->
+          <div class="products-area">
+            <div class="sort-bar">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <button class="mobile-filter-trigger" id="openMobileFilterBtn">
+                  <i class="bi bi-sliders"></i> Filters <span id="mobileFilterBadge" class="badge badge-accent" style="display:none; font-size:10px;">0</span>
+                </button>
+                <span class="sort-bar__count" id="productCount">Showing 0 products</span>
+              </div>
+
+              <select class="sort-select" id="sortSelect">
+                <option value="popular">Sort: Popularity</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Rating</option>
+                <option value="discount">Highest Discount</option>
+              </select>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+
+            <!-- PAGINATION -->
+            <div class="pagination-wrap" id="paginationWrap">
+              <div class="pagination-info" id="paginationInfo">Showing 1-9 of 0 products</div>
+              <div class="pagination-controls" id="paginationControls"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  let initialCatParam  = params.get('cat');
+  const qParam           = params.get('q');
+  const dealsParam       = params.get('deal');
+  const bestsellersParam = params.get('bestsellers');
+
+  let currentPage = 1;
+  const itemsPerPage = 9;
+
+  // Render Category Cards in Grid View
+  function renderCategoryCards() {
+    const grid = document.getElementById('catCardsGrid');
+    if (!grid) return;
+
+    grid.innerHTML = DI.categories.map(c => `
+      <div class="cat-card" data-cat-id="${c.id}">
+        <div class="cat-card__banner">
+          <img src="${c.image || 'https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&auto=format&fit=crop&q=80'}" alt="${c.name}" loading="lazy">
+          <div class="cat-card__icon-badge">${c.icon}</div>
+          <div class="cat-card__count-badge">${c.count} Products</div>
+        </div>
+        <div class="cat-card__body">
+          <div class="cat-card__title">
+            <span>${c.name}</span>
+            <i class="bi bi-arrow-right-short"></i>
+          </div>
+          <p class="cat-card__desc">${c.desc || 'Explore top models and genuine brand warranty.'}</p>
+          <div class="cat-card__tags">
+            ${(c.tags || ['Top Rated', 'Free Delivery']).map(t => `<span class="cat-card__tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.cat-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const catId = card.getAttribute('data-cat-id');
+        selectCategory(catId);
+      });
+    });
+  }
+
+  // Build category sidebar filter checkboxes
+  const catFiltersEl = document.getElementById('categoryFilters');
+  catFiltersEl.innerHTML = DI.categories.map(c => `
+    <label class="form-check">
+      <input type="checkbox" name="cat" value="${c.id}">
+      <label>${c.name} (${c.count})</label>
+    </label>`).join('');
+
+  // Build brand sidebar filter checkboxes
+  const brandFiltersEl = document.getElementById('brandFilters');
+  brandFiltersEl.innerHTML = DI.brands.map(b => `
+    <label class="form-check">
+      <input type="checkbox" name="brand" value="${b.id}">
+      <label>${b.name}</label>
+    </label>`).join('');
+
+  // Price range slider
+  const priceRange = document.getElementById('priceRange');
+  const priceVal   = document.getElementById('priceRangeVal');
+  priceRange.addEventListener('input', () => {
+    priceVal.textContent = '₹' + Number(priceRange.value).toLocaleString('en-IN');
+    currentPage = 1;
+    renderProducts();
+  });
+
+  // Switch between Categories View and Products View
+  function showView(view) {
+    const catView  = document.getElementById('categoriesView');
+    const prodView = document.getElementById('productsView');
+    if (view === 'categories') {
+      catView.style.display  = 'block';
+      prodView.style.display = 'none';
+      history.replaceState(null, '', 'category.html');
+    } else {
+      catView.style.display  = 'none';
+      prodView.style.display = 'block';
+    }
+  }
+
+  function selectCategory(catId) {
+    document.querySelectorAll('input[name="cat"]').forEach(i => {
+      i.checked = (i.value === catId);
+    });
+    history.pushState(null, '', '?cat=' + catId);
+    currentPage = 1;
+    showView('products');
+    updateActiveBanner();
+    renderProducts();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateActiveBanner() {
+    const checkedCats = [...document.querySelectorAll('input[name="cat"]:checked')].map(i => i.value);
+    const bannerIcon  = document.getElementById('catActiveIcon');
+    const bannerTitle = document.getElementById('catActiveTitle');
+    const bannerSub   = document.getElementById('catActiveSub');
+
+    if (bestsellersParam && !checkedCats.length) {
+      bannerIcon.textContent = '🔥';
+      bannerTitle.textContent = 'Best Seller Electronics';
+      bannerSub.textContent = 'Most popular, highly-rated models handpicked for Udaipur shoppers';
+      return;
+    }
+
+    if (dealsParam || document.getElementById('filterDeals').checked) {
+      bannerIcon.textContent = '⚡';
+      bannerTitle.textContent = "Today's Deals & Offers";
+      bannerSub.textContent = 'Limited-time offers with live countdown timers and maximum discounts';
+      return;
+    }
+
+    if (checkedCats.length === 1) {
+      const catObj = DI.categories.find(c => c.id === checkedCats[0]);
+      if (catObj) {
+        bannerIcon.textContent = catObj.icon;
+        bannerTitle.textContent = catObj.name;
+        bannerSub.textContent = catObj.desc || `Browse all ${catObj.name} available at Deal India Udaipur`;
+        return;
+      }
+    } else if (checkedCats.length > 1) {
+      bannerIcon.textContent = '⚡';
+      bannerTitle.textContent = `${checkedCats.length} Categories Selected`;
+      bannerSub.textContent = 'Viewing products across multiple selected categories';
+      return;
+    }
+
+    if (qParam) {
+      bannerIcon.textContent = '🔍';
+      bannerTitle.textContent = `Search results for "${qParam}"`;
+      bannerSub.textContent = 'Filter search results by category, brand, rating or price';
+      return;
+    }
+
+    bannerIcon.textContent = '🏷️';
+    bannerTitle.textContent = 'All Electronics Products';
+    bannerSub.textContent = 'Browsing full Deal India catalogue with live filter updates';
+  }
+
+  // Get filtered products dataset
+  function getFiltered() {
+    let prods = [...DI.products];
+
+    // bestsellers filter param
+    if (bestsellersParam) {
+      prods = prods.filter(p => p.reviews >= 150);
+    }
+    // category
+    const checkedCats = [...document.querySelectorAll('input[name="cat"]:checked')].map(i => i.value);
+    if (checkedCats.length) prods = prods.filter(p => checkedCats.includes(p.category));
+    // brand
+    const checkedBrands = [...document.querySelectorAll('input[name="brand"]:checked')].map(i => i.value);
+    if (checkedBrands.length) prods = prods.filter(p => checkedBrands.includes(p.brandId));
+    // price
+    prods = prods.filter(p => p.price <= Number(priceRange.value));
+    // rating
+    const rating = Number(document.querySelector('input[name="rating"]:checked')?.value || 0);
+    if (rating) prods = prods.filter(p => p.rating >= rating);
+    // deals filter
+    if (document.getElementById('filterDeals').checked || dealsParam) prods = prods.filter(p => p.dealExpiry && p.dealExpiry > Date.now());
+    // stock
+    if (document.getElementById('filterInStock').checked) prods = prods.filter(p => p.inStock);
+    // search query filter
+    if (qParam) {
+      const ql = qParam.toLowerCase().trim();
+      prods = prods.filter(p =>
+        p.name.toLowerCase().includes(ql) ||
+        p.brand.toLowerCase().includes(ql) ||
+        (p.categoryName && p.categoryName.toLowerCase().includes(ql)) ||
+        (p.category && p.category.toLowerCase().includes(ql))
+      );
+    }
+
+    // sort
+    const sort = document.getElementById('sortSelect').value;
+    if (sort === 'price-asc')  prods.sort((a,b) => a.price - b.price);
+    if (sort === 'price-desc') prods.sort((a,b) => b.price - a.price);
+    if (sort === 'rating')     prods.sort((a,b) => b.rating - a.rating);
+    if (sort === 'discount')   prods.sort((a,b) => DI.getDiscount(b.price,b.mrp) - DI.getDiscount(a.price,a.mrp));
+    if (sort === 'popular')    prods.sort((a,b) => b.reviews - a.reviews);
+    return prods;
+  }
+
+  // Render product cards & pagination
+  function renderProducts() {
+    const allProds  = getFiltered();
+    const totalCount = allProds.length;
+    const totalPages = Math.ceil(totalCount / itemsPerPage) || 1;
+
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const startIdx = (currentPage - 1) * itemsPerPage;
+    const paginatedProds = allProds.slice(startIdx, startIdx + itemsPerPage);
+
+    const grid  = document.getElementById('productsGrid');
+    const count = document.getElementById('productCount');
+    count.textContent = `Showing ${totalCount} product${totalCount !== 1 ? 's' : ''}`;
+
+    // Update active mobile filter badge
+    const checkedCatsCount   = document.querySelectorAll('input[name="cat"]:checked').length;
+    const checkedBrandsCount = document.querySelectorAll('input[name="brand"]:checked').length;
+    const totalActiveFilters = checkedCatsCount + checkedBrandsCount + (priceRange.value < 200000 ? 1 : 0);
+    const badge = document.getElementById('mobileFilterBadge');
+    if (totalActiveFilters > 0) {
+      badge.textContent = totalActiveFilters;
+      badge.style.display = 'inline-block';
+    } else {
+      badge.style.display = 'none';
+    }
+
+    if (!totalCount) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-state__icon"><i class="bi bi-search"></i></div>
+        <div class="empty-state__title">No products found</div>
+        <div class="empty-state__text">Try adjusting your filters or selecting another category.</div>
+      </div>`;
+      document.getElementById('paginationWrap').style.display = 'none';
+      return;
+    }
+
+    // Render cards with badges/tags AND live countdown timers for deal items
+    grid.innerHTML = paginatedProds.map(p => {
+      const card = DI.UI.buildProductCard(p);
+      if (p.dealExpiry && p.dealExpiry > Date.now()) {
+        const timer = `<div class="deal-timer" id="timer_${p.id}"><i class="bi bi-clock"></i> <span id="tc_${p.id}"></span></div>`;
+        return card.replace(/<\/div>\s*<\/div>$/, `\n        ${timer}\n      </div>\n    </div>`);
+      }
+      return card;
+    }).join('');
+
+    // Initialize countdown timers
+    paginatedProds.forEach(p => {
+      if (p.dealExpiry && p.dealExpiry > Date.now()) {
+        const timerEl = document.getElementById(`tc_${p.id}`);
+        if (timerEl) DI.UI.countdown(timerEl, p.dealExpiry);
+      }
+    });
+    
+    // Pagination controls rendering
+    renderPaginationControls(totalCount, totalPages, startIdx, Math.min(startIdx + itemsPerPage, totalCount));
+  }
+
+  function renderPaginationControls(totalCount, totalPages, startNum, endNum) {
+    const wrap = document.getElementById('paginationWrap');
+    const info = document.getElementById('paginationInfo');
+    const ctrl = document.getElementById('paginationControls');
+
+    if (totalPages <= 1) {
+      wrap.style.display = 'none';
+      return;
+    }
+
+    wrap.style.display = 'flex';
+    info.textContent = `Showing ${startNum + 1}–${endNum} of ${totalCount} products`;
+
+    let btnsHtml = `
+      <button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} data-page="${currentPage - 1}">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    `;
+
+    for (let i = 1; i <= totalPages; i++) {
+      btnsHtml += `
+        <button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">
+          ${i}
+        </button>
+      `;
+    }
+
+    btnsHtml += `
+      <button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} data-page="${currentPage + 1}">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    `;
+
+    ctrl.innerHTML = btnsHtml;
+
+    ctrl.querySelectorAll('.page-btn:not([disabled])').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPage = Number(btn.getAttribute('data-page'));
+        renderProducts();
+        document.getElementById('productsView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  // Event Listeners
+  document.getElementById('sortSelect').addEventListener('change', () => {
+    currentPage = 1;
+    renderProducts();
+  });
+
+  document.getElementById('clearFilters').addEventListener('click', () => {
+    document.querySelectorAll('input[name="cat"], input[name="brand"]').forEach(i => i.checked = false);
+    document.querySelector('input[name="rating"][value="0"]').checked = true;
+    priceRange.value = 200000;
+    priceVal.textContent = '₹2,00,000';
+    document.getElementById('filterDeals').checked = false;
+    document.getElementById('filterInStock').checked = false;
+    currentPage = 1;
+    updateActiveBanner();
+    renderProducts();
+  });
+
+  document.querySelectorAll('input[name="cat"], input[name="brand"], input[name="rating"], #filterDeals, #filterInStock').forEach(el => {
+    el.addEventListener('change', () => {
+      currentPage = 1;
+      updateActiveBanner();
+      renderProducts();
+    });
+  });
+
+  document.getElementById('btnBackToCats').addEventListener('click', () => {
+    document.querySelectorAll('input[name="cat"]').forEach(i => i.checked = false);
+    showView('categories');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Mobile Filter Drawer Handlers
+  const sidebar = document.getElementById('filterSidebar');
+  const overlay = document.getElementById('filterDrawerOverlay');
+  const openBtn = document.getElementById('openMobileFilterBtn');
+  const closeBtn = document.getElementById('closeMobileFilterBtn');
+  const applyBtn = document.getElementById('applyMobileFilterBtn');
+
+  function openMobileFilters() {
+    sidebar.classList.add('open');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileFilters() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openMobileFilters);
+  if (closeBtn) closeBtn.addEventListener('click', closeMobileFilters);
+  if (overlay) overlay.addEventListener('click', closeMobileFilters);
+  if (applyBtn) applyBtn.addEventListener('click', () => {
+    closeMobileFilters();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Initial Load Boot
+  renderCategoryCards();
+
+  if (initialCatParam) {
+    const matchedInput = document.querySelector(`input[name="cat"][value="${initialCatParam}"]`);
+    if (matchedInput) matchedInput.checked = true;
+    showView('products');
+    updateActiveBanner();
+    renderProducts();
+  } else if (bestsellersParam) {
+    showView('products');
+    updateActiveBanner();
+    renderProducts();
+  } else if (qParam || dealsParam) {
+    if (qParam) {
+      const searchInput = document.getElementById('headerSearchInput');
+      if (searchInput) searchInput.value = qParam;
+    }
+    if (dealsParam) {
+      const dealsCheck = document.getElementById('filterDeals');
+      if (dealsCheck) dealsCheck.checked = true;
+    }
+    showView('products');
+    updateActiveBanner();
+    renderProducts();
+  } else {
+    showView('categories');
+  }
+});
+</script>
+
+</body>
+</html>
+

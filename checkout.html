@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Deal India</title>
+  <meta name="description" content="Complete your purchase securely at Deal India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+<main>
+  <section class="section-sm">
+    <div class="container">
+      <h1 class="text-3xl font-black tracking-tight mb-8">Checkout</h1>
+
+      <!-- Step Indicator -->
+      <div class="steps mb-8">
+        <div class="step done">
+          <div class="step__dot"><i class="bi bi-check"></i></div>
+          <div class="step__label">Cart</div>
+        </div>
+        <div class="step active">
+          <div class="step__dot">2</div>
+          <div class="step__label">Delivery</div>
+        </div>
+        <div class="step">
+          <div class="step__dot">3</div>
+          <div class="step__label">Payment</div>
+        </div>
+        <div class="step">
+          <div class="step__dot">4</div>
+          <div class="step__label">Confirm</div>
+        </div>
+      </div>
+
+      <div class="checkout-layout">
+        <div>
+
+          <!-- Step 1: Address -->
+          <div class="checkout-step">
+            <div class="checkout-step-head">
+              <span class="sn">1</span> Delivery Address
+            </div>
+            <div class="checkout-step-body">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="input-label">First Name</label>
+                  <input type="text" class="input" placeholder="Manoj">
+                </div>
+                <div class="form-field">
+                  <label class="input-label">Last Name</label>
+                  <input type="text" class="input" placeholder="Lalwani">
+                </div>
+                <div class="form-field">
+                  <label class="input-label">Mobile Number</label>
+                  <input type="tel" class="input" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-field">
+                  <label class="input-label">Pincode</label>
+                  <input type="text" class="input" placeholder="313001">
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="input-label">Address Line 1</label>
+                <input type="text" class="input" placeholder="House no., Street name">
+              </div>
+              <div class="form-field">
+                <label class="input-label">Address Line 2 (optional)</label>
+                <input type="text" class="input" placeholder="Area, Landmark">
+              </div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="input-label">City</label>
+                  <input type="text" class="input" value="Udaipur">
+                </div>
+                <div class="form-field">
+                  <label class="input-label">State</label>
+                  <input type="text" class="input" value="Rajasthan">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Delivery Options -->
+          <div class="checkout-step">
+            <div class="checkout-step-head">
+              <span class="sn">2</span> Delivery & Installation
+            </div>
+            <div class="checkout-step-body">
+              <div style="margin-bottom:var(--sp-4);">
+                <label class="input-label">Preferred Delivery Slot</label>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3);">
+                  <div class="payment-option selected" onclick="selectSlot(this)">
+                    <div><div class="payment-option-label">Today</div><div class="payment-option-sub">Before 8 PM</div></div>
+                  </div>
+                  <div class="payment-option" onclick="selectSlot(this)">
+                    <div><div class="payment-option-label">Tomorrow</div><div class="payment-option-sub">10 AM – 2 PM</div></div>
+                  </div>
+                  <div class="payment-option" onclick="selectSlot(this)">
+                    <div><div class="payment-option-label">Tomorrow</div><div class="payment-option-sub">3 PM – 7 PM</div></div>
+                  </div>
+                </div>
+              </div>
+              <label class="form-check" style="padding:var(--sp-3);background:var(--accent-bg);border-radius:var(--r-md);">
+                <input type="checkbox" checked>
+                <label><strong>Add free professional installation</strong> — our certified technician will visit within 24 hours of delivery.</label>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Payment -->
+          <div class="checkout-step">
+            <div class="checkout-step-head">
+              <span class="sn">3</span> Payment Method
+            </div>
+            <div class="checkout-step-body">
+              <div class="payment-option selected" id="pay-upi">
+                <i class="bi bi-phone"></i>
+                <div>
+                  <div class="payment-option-label">UPI / BHIM</div>
+                  <div class="payment-option-sub">PhonePe, Google Pay, Paytm</div>
+                </div>
+              </div>
+              <div class="payment-option" id="pay-card">
+                <i class="bi bi-credit-card"></i>
+                <div>
+                  <div class="payment-option-label">Credit / Debit Card</div>
+                  <div class="payment-option-sub">Visa, Mastercard, RuPay</div>
+                </div>
+              </div>
+              <div class="payment-option" id="pay-netbanking">
+                <i class="bi bi-bank2"></i>
+                <div>
+                  <div class="payment-option-label">Net Banking</div>
+                  <div class="payment-option-sub">All major banks supported</div>
+                </div>
+              </div>
+              <div class="payment-option" id="pay-emi">
+                <i class="bi bi-calendar-check"></i>
+                <div>
+                  <div class="payment-option-label">EMI</div>
+                  <div class="payment-option-sub">0% interest · 3, 6, 9, 12, 24 months</div>
+                </div>
+              </div>
+              <div class="payment-option" id="pay-cod">
+                <i class="bi bi-cash-coin"></i>
+                <div>
+                  <div class="payment-option-label">Cash on Delivery</div>
+                  <div class="payment-option-sub">Pay when delivered</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-xl btn-block" onclick="placeOrder()">
+            <i class="bi bi-lock-fill"></i> Place Order Securely
+          </button>
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div>
+          <div class="summary-card">
+            <div class="summary-card-title">Order Summary</div>
+            <div id="checkoutItems" style="margin-bottom:var(--sp-4);"></div>
+            <div class="summary-row"><span>Subtotal</span><span id="coSubtotal">—</span></div>
+            <div class="summary-row"><span>Delivery</span><span class="text-success">FREE</span></div>
+            <div class="summary-row"><span>Installation</span><span class="text-success">FREE</span></div>
+            <div class="summary-row"><span class="font-bold">Total</span><span class="summary-total" id="coTotal">—</span></div>
+            <div style="margin-top:var(--sp-4);padding:var(--sp-3);background:var(--success-bg);border-radius:var(--r-md);font-size:var(--tx-xs);color:var(--success);display:flex;gap:var(--sp-2);align-items:center;">
+              <i class="bi bi-shield-lock-fill"></i>
+              100% secure payment. SSL encrypted checkout.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+function selectSlot(el) {
+  document.querySelectorAll('.checkout-step:nth-child(2) .payment-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+document.querySelectorAll('[id^="pay-"]').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('[id^="pay-"]').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  });
+});
+function placeOrder() {
+  DI.UI.toast('<i class="bi bi-check-circle-fill"></i> Order placed! Confirmation sent to your mobile.', 'success', 4000);
+  DI.Cart.clear();
+  setTimeout(() => { window.location.href = 'account.html'; }, 2000);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const cart = DI.Cart.get();
+  const subtotal = DI.Cart.getTotal();
+  document.getElementById('coSubtotal').textContent = DI.formatPrice(subtotal);
+  document.getElementById('coTotal').textContent    = DI.formatPrice(subtotal);
+  document.getElementById('checkoutItems').innerHTML = cart.map(i => `
+    <div style="display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--border);">
+      <img src="${i.image}" style="width:48px;height:48px;object-fit:contain;background:var(--surface);border-radius:var(--r-sm);padding:4px;">
+      <div style="flex:1;font-size:var(--tx-xs);font-weight:var(--fw-semi);color:var(--ink);">${i.name}</div>
+      <div style="font-size:var(--tx-sm);font-weight:var(--fw-bold);">${DI.formatPrice(i.price * i.qty)}</div>
+    </div>`).join('');
+});
+</script>
+</body>
+</html>

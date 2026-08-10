@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Reviews — Deal India</title>
+  <meta name="description" content="Verified customer reviews and ratings for products at Deal India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <style>
+    .reviews-page-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      margin-bottom: var(--sp-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-6);
+      flex-wrap: wrap;
+    }
+    .reviews-hero-prod {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+    }
+    .reviews-hero-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--r-md);
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .reviews-hero-title {
+      font-size: var(--tx-xl);
+      font-weight: var(--fw-black);
+      color: var(--ink);
+    }
+    .reviews-hero-sub {
+      font-size: var(--tx-sm);
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+    .reviews-grid-full {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: var(--sp-8);
+    }
+    @media (max-width: 900px) {
+      .reviews-grid-full { grid-template-columns: 1fr; }
+    }
+    .reviews-sidebar-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 90px;
+    }
+    .reviews-big-score {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+    .rating-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: var(--surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .rating-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 4px;
+    }
+    .reviews-list-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+    .full-review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: var(--sp-6);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      transition: border-color 0.2s;
+    }
+    .full-review-card:hover {
+      border-color: var(--accent);
+    }
+    .full-review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--sp-3);
+    }
+    .full-review-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .full-review-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #00a8ff);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .full-review-name {
+      font-weight: var(--fw-bold);
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .full-review-loc {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+    .btn-see-more-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 0;
+      margin-left: 4px;
+      text-decoration: underline;
+      display: inline;
+    }
+    .btn-see-more-toggle:hover {
+      color: #0047e0;
+    }
+  </style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section class="section-sm">
+    <div class="container">
+      
+      <!-- HERO AREA -->
+      <div class="reviews-page-hero" id="reviewsHero">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- MAIN LAYOUT -->
+      <div class="reviews-grid-full">
+        
+        <!-- SIDEBAR RATING SUMMARY -->
+        <div>
+          <div class="reviews-sidebar-box">
+            <div style="text-align:center;margin-bottom:20px;">
+              <div class="reviews-big-score" id="bigScore">4.7</div>
+              <div style="color:var(--gold);font-size:1.2rem;margin:6px 0;" id="bigStars">★★★★★</div>
+              <div style="font-size:0.85rem;color:var(--ink-3);" id="totalReviewsText">Based on verified ratings</div>
+            </div>
+            
+            <div id="ratingBars">
+              <!-- Rating bars rendered by JS -->
+            </div>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:0.82rem;color:var(--success);font-weight:600;display:flex;align-items:center;gap:6px;">
+              <i class="bi bi-patch-check-fill" style="font-size:1.1rem;"></i> 100% Genuine & Verified Buyer Reviews
+            </div>
+          </div>
+        </div>
+
+        <!-- REVIEWS LIST -->
+        <div>
+          <div class="reviews-list-container" id="reviewsList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+window.toggleReviewText = (prefix, idx, trunc, full) => {
+  const textEl = document.getElementById(`${prefix}Text_${idx}`);
+  if (!textEl) return;
+  const isExpanded = textEl.dataset.expanded === 'true';
+  if (isExpanded) {
+    textEl.dataset.expanded = 'false';
+    textEl.innerHTML = `${trunc} <button class="btn-see-more-toggle" onclick="toggleReviewText('${prefix}', ${idx}, \`${trunc.replace(/`/g, '\\`')}\`, \`${full.replace(/`/g, '\\`')}\`)">See More</button>`;
+  } else {
+    textEl.dataset.expanded = 'true';
+    textEl.innerHTML = `${full} <button class="btn-see-more-toggle" onclick="toggleReviewText('${prefix}', ${idx}, \`${trunc.replace(/`/g, '\\`')}\`, \`${full.replace(/`/g, '\\`')}\`)">See Less</button>`;
+  }
+};
+
+function renderReviewTextHtml(text, idx, prefix = 'fullRev') {
+  const limit = 130;
+  if (text.length <= limit) {
+    return `<div style="font-size:0.88rem;color:var(--ink-2);line-height:1.6;margin-bottom:12px;">${text}</div>`;
+  }
+  const truncated = text.slice(0, limit).trim() + '...';
+  const safeTrunc = truncated.replace(/`/g, '\\`');
+  const safeFull = text.replace(/`/g, '\\`');
+  return `
+    <div style="font-size:0.88rem;color:var(--ink-2);line-height:1.6;margin-bottom:12px;" id="${prefix}Text_${idx}" data-expanded="false">
+      ${truncated} <button class="btn-see-more-toggle" onclick="toggleReviewText('${prefix}', ${idx}, \`${safeTrunc}\`, \`${safeFull}\`)">See More</button>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id') || 'p1';
+  const product = DI.getProductById(id) || DI.products[0];
+
+  // Render Hero
+  document.getElementById('reviewsHero').innerHTML = `
+    <div class="reviews-hero-prod">
+      <img src="${product.image}" alt="${product.name}" class="reviews-hero-img">
+      <div>
+        <div class="reviews-hero-title">${product.name}</div>
+        <div class="reviews-hero-sub">${product.brand} &middot; ${DI.formatPrice(product.price)}</div>
+      </div>
+    </div>
+    <div>
+      <a href="product-detail.html?id=${product.id}" class="btn btn-outline">
+        <i class="bi bi-arrow-left"></i> Back to Product
+      </a>
+    </div>
+  `;
+
+  // Mock All Customer Reviews
+  const reviewsData = [
+    { name: 'Priya Sharma', initials: 'PS', location: 'Hiran Magri, Udaipur', rating: 5, date: '4 Aug 2026', title: 'Exceptional Quality!', text: 'Super happy with this product. Delivery was prompt in Udaipur and technician installed it seamlessly on the very same day. The picture quality and sound performance exceed expectations for this price range. Highly recommend purchasing from Deal India for authentic products.' },
+    { name: 'Ravi Kumar', initials: 'RK', location: 'Pratap Nagar, Udaipur', rating: 5, date: '28 Jul 2026', title: 'Value for Money', text: 'Great performance and build quality. Manoj Ji’s recommendation was 100% accurate.' },
+    { name: 'Anita Mehta', initials: 'AM', location: 'Sector 4, Udaipur', rating: 4, date: '15 Jul 2026', title: 'Very Satisfied', text: 'Working flawlessly for 2 weeks now. Sound and picture quality are crisp. Fast delivery with prompt technician setup in Sector 4.' },
+    { name: 'Vikram Singh', initials: 'VS', location: 'Panchwati, Udaipur', rating: 5, date: '2 Jul 2026', title: 'Best Purchase of 2026', text: 'Deal India pricing was lower than Amazon/Flipkart. Highly recommend buying locally from Udaipur store for genuine warranty and peace of mind!' },
+    { name: 'Sunita Jain', initials: 'SJ', location: 'Shobhagpura, Udaipur', rating: 5, date: '21 Jun 2026', title: 'Superb Service', text: 'Installation technician arrived within 2 hours of delivery. Amazing customer experience.' },
+    { name: 'Manish Chordia', initials: 'MC', location: 'Fatehpura, Udaipur', rating: 4, date: '10 Jun 2026', title: 'Sleek & Feature-Packed', text: 'All modern smart features work smoothly. Remote response is super fast and clean. Screen clarity in daytime is great.' },
+    { name: 'Kavita Patel', initials: 'KP', location: 'Bhuwana, Udaipur', rating: 5, date: '28 May 2026', title: 'Highly Recommended', text: 'Bought this on Manoj Ji’s advice and couldn’t be happier. Genuine product with official warranty.' },
+    { name: 'Deepak Audichya', initials: 'DA', location: 'Sukher, Udaipur', rating: 5, date: '14 May 2026', title: 'Five Stars!', text: 'Outstanding clarity and fast UI. Overall 10/10 shopping experience at Deal India.' }
+  ];
+
+  document.getElementById('bigScore').textContent = `${product.rating}`;
+  document.getElementById('bigStars').textContent = '★'.repeat(Math.round(product.rating));
+  document.getElementById('totalReviewsText').textContent = `${reviewsData.length} Verified Buyer Reviews`;
+
+  // Rating breakdown bars
+  const counts = { 5: 6, 4: 2, 3: 0, 2: 0, 1: 0 };
+  let barsHtml = '';
+  for (let star = 5; star >= 1; star--) {
+    const pct = Math.round((counts[star] / reviewsData.length) * 100);
+    barsHtml += `
+      <div class="rating-bar-row">
+        <span>${star}★</span>
+        <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:${pct}%"></div></div>
+        <span style="width:36px;text-align:right;">${pct}%</span>
+      </div>
+    `;
+  }
+  document.getElementById('ratingBars').innerHTML = barsHtml;
+
+  // Render Reviews List
+  document.getElementById('reviewsList').innerHTML = reviewsData.map((r, i) => `
+    <div class="full-review-card">
+      <div class="full-review-head">
+        <div class="full-review-user">
+          <div class="full-review-avatar">${r.initials}</div>
+          <div>
+            <div class="full-review-name">${r.name}</div>
+            <div class="full-review-loc"><i class="bi bi-geo-alt-fill"></i> ${r.location}</div>
+          </div>
+        </div>
+        <div style="color:var(--gold);font-size:1rem;">${'★'.repeat(r.rating)}</div>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;color:var(--ink);margin-bottom:6px;">${r.title}</div>
+      ${renderReviewTextHtml(r.text, i, 'fullRev')}
+      <div style="font-size:0.78rem;color:var(--ink-3);display:flex;align-items:center;gap:6px;">
+        <i class="bi bi-check-circle-fill" style="color:var(--success);"></i> Verified Purchase &middot; ${r.date}
+      </div>
+    </div>
+  `).join('');
+});
+</script>
+</body>
+</html>

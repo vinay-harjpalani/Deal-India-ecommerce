@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Directory — Deal India</title>
+  <meta name="description" content="Explore top electronics brands at Deal India — Samsung, LG, Voltas, Daikin, Whirlpool, IFB.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+<main>
+  <div id="brandContent">
+    <!-- Rendered by JS based on ?brand= param or shows all brands -->
+  </div>
+</main>
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  const brandId = params.get('brand');
+  const brand   = brandId ? DI.brands.find(b => b.id === brandId) : null;
+
+  if (brand) {
+    document.title = `${brand.name} — Deal India`;
+    const products = DI.products.filter(p => p.brandId === brand.id);
+
+    document.getElementById('brandContent').innerHTML = `
+      <section class="section-sm">
+        <div class="container">
+          <div class="brand-hero-card" style="background:${brand.color};color:${brand.textColor};">
+            <div class="brand-logo-box" style="color:${brand.color};font-size:2.5rem;">${brand.name}</div>
+            <div>
+              <div style="font-size:var(--tx-xs);text-transform:uppercase;letter-spacing:.06em;opacity:.6;margin-bottom:var(--sp-2);">Founded ${brand.founded} · ${brand.country}</div>
+              <h1 style="font-size:clamp(2rem,4vw,3rem);font-weight:var(--fw-black);line-height:var(--lh-tight);letter-spacing:-0.04em;margin-bottom:var(--sp-3);">${brand.name} Electronics</h1>
+              <div class="brand-stats">
+                <div class="brand-stat"><div class="brand-stat__val">${brand.products}+</div><div class="brand-stat__lbl">Products</div></div>
+                <div class="brand-stat"><div class="brand-stat__val">${brand.marketShare}</div><div class="brand-stat__lbl">Market Share</div></div>
+                <div class="brand-stat"><div class="brand-stat__val">5★</div><div class="brand-stat__lbl">Service Rating</div></div>
+              </div>
+              <a href="category.html?brand=${brand.id}" class="btn" style="background:#fff;color:${brand.color};border:none;height:48px;padding:0 var(--sp-8);border-radius:var(--r-lg);font-weight:var(--fw-semi);">
+                Shop All ${brand.name} Products
+              </a>
+            </div>
+          </div>
+
+          ${products.length ? `
+            <h2 class="text-2xl font-black tracking-tight mb-6">Available ${brand.name} Products</h2>
+            <div class="product-row">${products.map(p => DI.UI.buildProductCard(p)).join('')}</div>
+          ` : `<p class="text-ink-3">No products available for this brand yet.</p>`}
+        </div>
+      </section>`;
+
+  } else {
+    // All brands directory
+    window.PAGE_BREADCRUMB = [
+      { label: 'Home', href: 'index.html' },
+      { label: 'Brand Directory', href: null }
+    ];
+
+    document.getElementById('brandContent').innerHTML = `
+      <section class="section-sm">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Brand Directory</h1>
+              <p class="section-sub">Shop by your preferred brand — all authorized dealers</p>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-5);">
+            ${DI.brands.map(b => `
+              <a href="brand-detail.html?brand=${b.id}" style="background:${b.color};color:${b.textColor};border-radius:var(--r-xl);padding:var(--sp-8);text-decoration:none;display:block;transition:transform var(--dur-base) var(--ease),box-shadow var(--dur-base);" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='var(--sh-xl)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                <div style="font-size:2.5rem;font-weight:var(--fw-black);margin-bottom:var(--sp-4);">${b.name}</div>
+                <div style="opacity:.7;font-size:var(--tx-sm);margin-bottom:var(--sp-5);">${b.country} · Since ${b.founded}</div>
+                <div style="display:flex;gap:var(--sp-6);margin-bottom:var(--sp-6);">
+                  <div><div style="font-size:var(--tx-2xl);font-weight:var(--fw-black);">${b.products}+</div><div style="font-size:var(--tx-xs);opacity:.6;text-transform:uppercase;letter-spacing:.05em;">Products</div></div>
+                  <div><div style="font-size:var(--tx-2xl);font-weight:var(--fw-black);">${b.marketShare}</div><div style="font-size:var(--tx-xs);opacity:.6;text-transform:uppercase;letter-spacing:.05em;">Market Share</div></div>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:var(--sp-2);background:rgba(255,255,255,.15);padding:8px 16px;border-radius:var(--r-full);font-size:var(--tx-sm);font-weight:var(--fw-semi);">
+                  Explore ${b.name} <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      </section>`;
+  }
+});
+</script>
+</body>
+</html>
