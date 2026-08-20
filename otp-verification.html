@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification — Deal India</title>
+  <meta name="description" content="Verify your mobile number with OTP to complete registration or login at Deal India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-card--single">
+        
+        <div class="auth-form-wrap" style="text-align:center;">
+          <div class="auth-badge-icon">
+            <i class="bi bi-shield-check"></i>
+          </div>
+
+          <div class="auth-header">
+            <h1 class="auth-title">Verify Phone Number</h1>
+            <p class="auth-subtitle">
+              Enter the 6-digit code sent to <br>
+              <strong id="displayPhone">+91 98765 43210</strong>
+              <a href="register.html" style="color:var(--accent);margin-left:6px;font-size:var(--tx-xs);text-decoration:none;"><i class="bi bi-pencil"></i> Edit</a>
+            </p>
+          </div>
+
+          <!-- OTP Form -->
+          <form id="otpForm" onsubmit="handleOtpSubmit(event)">
+            <div class="otp-input-group" id="otpBoxContainer">
+              <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" required autofocus>
+              <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" required>
+              <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" required>
+              <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" required>
+              <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" required>
+              <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" required>
+            </div>
+
+            <div style="margin-bottom:var(--sp-6);font-size:var(--tx-sm);color:var(--ink-2);">
+              Didn't receive the code? 
+              <span id="timerWrap">Resend in <strong id="countdown">00:45</strong></span>
+              <button type="button" id="resendBtn" class="btn btn-ghost btn-sm hidden" onclick="resendOtp()">
+                <i class="bi bi-arrow-clockwise"></i> Resend OTP
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="verifyBtn">
+              <span>Verify & Continue</span>
+              <i class="bi bi-check-circle"></i>
+            </button>
+          </form>
+
+          <div style="margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:1px solid var(--border);font-size:var(--tx-xs);color:var(--ink-3);">
+            <i class="bi bi-info-circle"></i> Demo Hint: Enter any 6 digits (e.g. 1 2 3 4 5 6) to test verification.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+  let timerInterval;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    DI.Layout.init();
+    DI.Cart.init();
+    DI.UI.init();
+
+    // Check phone query param
+    const params = new URLSearchParams(window.location.search);
+    const phone = params.get('phone');
+    if (phone) {
+      document.getElementById('displayPhone').textContent = `+91 ${phone}`;
+    }
+
+    setupOtpInputs();
+    startResendTimer(45);
+  });
+
+  function setupOtpInputs() {
+    const boxes = Array.from(document.querySelectorAll('.otp-box'));
+    
+    boxes.forEach((box, index) => {
+      const goToNext = () => {
+        if (index < boxes.length - 1) {
+          setTimeout(() => {
+            boxes[index + 1].focus();
+            boxes[index + 1].select();
+          }, 10);
+        }
+      };
+
+      const goToPrev = () => {
+        if (index > 0) {
+          setTimeout(() => {
+            boxes[index - 1].focus();
+            boxes[index - 1].select();
+          }, 10);
+        }
+      };
+
+      box.addEventListener('input', () => {
+        const val = box.value;
+        if (val.length > 0) {
+          box.value = val.slice(-1);
+          box.classList.add('filled');
+          goToNext();
+        } else {
+          box.classList.remove('filled');
+        }
+      });
+
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value) {
+          goToPrev();
+        } else if (e.key === 'ArrowLeft') {
+          goToPrev();
+        } else if (e.key === 'ArrowRight') {
+          goToNext();
+        }
+      });
+
+      box.addEventListener('keyup', (e) => {
+        if (box.value.length === 1 && e.key !== 'Tab' && e.key !== 'Shift' && e.key !== 'Backspace' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
+          goToNext();
+        }
+      });
+
+      box.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+        if (pasted) {
+          pasted.split('').forEach((char, i) => {
+            if (boxes[i]) {
+              boxes[i].value = char;
+              boxes[i].classList.add('filled');
+            }
+          });
+          const targetIndex = Math.min(pasted.length, boxes.length - 1);
+          setTimeout(() => {
+            boxes[targetIndex].focus();
+            boxes[targetIndex].select();
+          }, 10);
+        }
+      });
+    });
+  }
+
+  function startResendTimer(seconds) {
+    let left = seconds;
+    const countdownEl = document.getElementById('countdown');
+    const timerWrap = document.getElementById('timerWrap');
+    const resendBtn = document.getElementById('resendBtn');
+
+    timerWrap.classList.remove('hidden');
+    resendBtn.classList.add('hidden');
+
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      left--;
+      const secs = left < 10 ? `0${left}` : `${left}`;
+      countdownEl.textContent = `00:${secs}`;
+
+      if (left <= 0) {
+        clearInterval(timerInterval);
+        timerWrap.classList.add('hidden');
+        resendBtn.classList.remove('hidden');
+      }
+    }, 1000);
+  }
+
+  function resendOtp() {
+    DI.UI.toast('<i class="bi bi-send"></i> New 6-digit OTP sent to your phone!', 'info');
+    startResendTimer(45);
+  }
+
+  function handleOtpSubmit(e) {
+    e.preventDefault();
+    const boxes = document.querySelectorAll('.otp-box');
+    let otp = '';
+    boxes.forEach(b => otp += b.value);
+
+    if (otp.length < 6) {
+      DI.UI.toast('<i class="bi bi-exclamation-triangle"></i> Please enter all 6 digits of the OTP.', 'danger');
+      return;
+    }
+
+    const btn = document.getElementById('verifyBtn');
+    btn.disabled = true;
+    btn.innerHTML = `<i class="bi bi-arrow-repeat spin"></i> Verifying Code...`;
+
+    setTimeout(() => {
+      DI.UI.toast('<i class="bi bi-patch-check-fill"></i> Phone verified successfully! Logging you in...', 'success');
+      setTimeout(() => {
+        window.location.href = 'account.html';
+      }, 1000);
+    }, 1200);
+  }
+</script>
+</body>
+</html>

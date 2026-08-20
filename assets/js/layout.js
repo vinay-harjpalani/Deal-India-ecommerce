@@ -23,11 +23,13 @@ DI.Layout = (() => {
           </div>
           <div class="topbar__right">
             <div class="topbar-dropdown-wrap">
-              <a href="account.html" class="topbar-link"><i class="bi bi-person"></i> My Account</a>
+              <a href="login.html" class="topbar-link"><i class="bi bi-person"></i> Sign In / Register</a>
               <div class="account-dropdown-menu">
-                <a href="account.html#profile" class="account-dropdown-item">Profile</a>
-                <a href="account.html#orders" class="account-dropdown-item">Orders</a>
-                <a href="wishlist.html" class="account-dropdown-item">Wishlist</a>
+                <a href="login.html" class="account-dropdown-item"><i class="bi bi-box-arrow-in-right"></i> Sign In</a>
+                <a href="register.html" class="account-dropdown-item"><i class="bi bi-person-plus"></i> Register</a>
+                <a href="account.html#profile" class="account-dropdown-item"><i class="bi bi-person"></i> Profile</a>
+                <a href="account.html#orders" class="account-dropdown-item"><i class="bi bi-bag"></i> Orders</a>
+                <a href="wishlist.html" class="account-dropdown-item"><i class="bi bi-heart"></i> Wishlist</a>
               </div>
             </div>
           </div>
@@ -70,14 +72,16 @@ DI.Layout = (() => {
               <span class="header-badge hidden" id="cart-count">0</span>
             </a>
             <div class="header-action-dropdown-wrap">
-              <a href="account.html" class="header-action header-action--account" title="My Account">
+              <a href="login.html" class="header-action header-action--account" title="Account">
                 <i class="bi bi-person-circle"></i>
                 <span class="header-action-label">Account</span>
               </a>
               <div class="account-dropdown-menu">
-                <a href="account.html#profile" class="account-dropdown-item">Profile</a>
-                <a href="account.html#orders" class="account-dropdown-item">Orders</a>
-                <a href="wishlist.html" class="account-dropdown-item">Wishlist</a>
+                <a href="login.html" class="account-dropdown-item"><i class="bi bi-box-arrow-in-right"></i> Sign In</a>
+                <a href="register.html" class="account-dropdown-item"><i class="bi bi-person-plus"></i> Register</a>
+                <a href="account.html#profile" class="account-dropdown-item"><i class="bi bi-person"></i> Profile</a>
+                <a href="account.html#orders" class="account-dropdown-item"><i class="bi bi-bag"></i> Orders</a>
+                <a href="wishlist.html" class="account-dropdown-item"><i class="bi bi-heart"></i> Wishlist</a>
               </div>
             </div>
           </div>
@@ -112,9 +116,11 @@ DI.Layout = (() => {
                   Account
                 </a>
                 <div class="account-dropdown-menu">
-                  <a href="account.html#profile" class="account-dropdown-item">Profile</a>
-                  <a href="account.html#orders" class="account-dropdown-item">Orders</a>
-                  <a href="wishlist.html" class="account-dropdown-item">Wishlist</a>
+                  <a href="login.html" class="account-dropdown-item"><i class="bi bi-box-arrow-in-right"></i> Sign In</a>
+                  <a href="register.html" class="account-dropdown-item"><i class="bi bi-person-plus"></i> Register</a>
+                  <a href="account.html#profile" class="account-dropdown-item"><i class="bi bi-person"></i> Profile</a>
+                  <a href="account.html#orders" class="account-dropdown-item"><i class="bi bi-bag"></i> Orders</a>
+                  <a href="wishlist.html" class="account-dropdown-item"><i class="bi bi-heart"></i> Wishlist</a>
                 </div>
               </div>`;
       }

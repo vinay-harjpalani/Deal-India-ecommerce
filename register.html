@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Deal India</title>
+  <meta name="description" content="Join Deal India to get exclusive member discounts, zero EMI offers, instant cashback, and express electronics delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-card">
+        
+        <!-- LEFT BANNER -->
+        <div class="auth-banner">
+          <div>
+            <div class="auth-banner__badge">
+              <i class="bi bi-star-fill" style="color:var(--gold);"></i> 500 Reward Points on Signup
+            </div>
+            <h1 class="auth-banner__title">Create Your Deal India Account</h1>
+            <p class="auth-banner__subtitle">
+              Join 50,000+ happy customers across Rajasthan and India enjoying transparent prices, direct brand warranties, and instant technician support.
+            </p>
+            
+            <div class="auth-banner__perks">
+              <div class="auth-perk-item">
+                <div class="auth-perk-icon"><i class="bi bi-gift-fill"></i></div>
+                <span>Instant ₹500 welcome coupon code</span>
+              </div>
+              <div class="auth-perk-item">
+                <div class="auth-perk-icon"><i class="bi bi-shield-check"></i></div>
+                <span>100% Original Authorized Brand Warranty</span>
+              </div>
+              <div class="auth-perk-item">
+                <div class="auth-perk-icon"><i class="bi bi-clock-history"></i></div>
+                <span>Fast 1-click Order Tracking & Invoices</span>
+              </div>
+              <div class="auth-perk-item">
+                <div class="auth-perk-icon"><i class="bi bi-tools"></i></div>
+                <span>Priority Call-Out for Installation Support</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-banner__footer">
+            <i class="bi bi-shield-lock-fill" style="font-size:1.25rem;color:#4ade80;"></i>
+            <span>Your personal information is 256-bit encrypted and safe.</span>
+          </div>
+        </div>
+
+        <!-- RIGHT FORM WRAP -->
+        <div class="auth-form-wrap">
+          <div class="auth-header">
+            <h2 class="auth-title">Register Account</h2>
+            <p class="auth-subtitle">Sign up in seconds to start shopping</p>
+          </div>
+
+          <!-- Form -->
+          <form id="registerForm" onsubmit="handleRegister(event)">
+            <div style="margin-bottom:var(--sp-4);">
+              <label class="input-label" for="regFullName">Full Name</label>
+              <div class="input-wrap">
+                <i class="bi bi-person input-icon"></i>
+                <input
+                  type="text"
+                  id="regFullName"
+                  class="input"
+                  placeholder="e.g. Rahul Sharma"
+                  required
+                >
+              </div>
+            </div>
+
+            <div style="margin-bottom:var(--sp-4);">
+              <label class="input-label" for="regEmail">Email Address</label>
+              <div class="input-wrap">
+                <i class="bi bi-envelope input-icon"></i>
+                <input
+                  type="email"
+                  id="regEmail"
+                  class="input"
+                  placeholder="name@domain.com"
+                  required
+                >
+              </div>
+            </div>
+
+            <div style="margin-bottom:var(--sp-4);">
+              <label class="input-label" for="regPassword">Create Password</label>
+              <div class="input-wrap password-input-wrap">
+                <i class="bi bi-lock input-icon"></i>
+                <input
+                  type="password"
+                  id="regPassword"
+                  class="input"
+                  placeholder="Min. 8 chars with numbers"
+                  onkeyup="checkPasswordStrength(this.value)"
+                  required
+                >
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassword', 'regEyeIcon')">
+                  <i class="bi bi-eye" id="regEyeIcon"></i>
+                </button>
+              </div>
+              <!-- Strength meter -->
+              <div class="password-strength-wrap">
+                <div class="password-strength-bars">
+                  <div class="strength-bar" id="bar1"></div>
+                  <div class="strength-bar" id="bar2"></div>
+                  <div class="strength-bar" id="bar3"></div>
+                </div>
+                <span class="strength-text" id="strengthText">Password strength: Enter at least 8 characters</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom:var(--sp-6);">
+              <label class="form-check">
+                <input type="checkbox" id="termsCheck" required checked>
+                <span>I agree to Deal India's <a href="#" style="color:var(--accent);">Terms of Service</a> & <a href="#" style="color:var(--accent);">Privacy Policy</a></span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="regSubmitBtn">
+              <span>Create Account</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+
+          <div style="text-align:center;margin-top:var(--sp-6);font-size:var(--tx-sm);color:var(--ink-2);">
+            Already have an account? <a href="login.html" style="color:var(--accent);font-weight:var(--fw-bold);text-decoration:none;">Sign In</a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    DI.Layout.init();
+    DI.Cart.init();
+    DI.UI.init();
+  });
+
+  function togglePasswordVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'bi bi-eye-slash';
+    } else {
+      input.type = 'password';
+      icon.className = 'bi bi-eye';
+    }
+  }
+
+  function checkPasswordStrength(val) {
+    const b1 = document.getElementById('bar1');
+    const b2 = document.getElementById('bar2');
+    const b3 = document.getElementById('bar3');
+    const txt = document.getElementById('strengthText');
+
+    b1.className = 'strength-bar';
+    b2.className = 'strength-bar';
+    b3.className = 'strength-bar';
+
+    if (!val) {
+      txt.textContent = 'Password strength: Enter at least 8 characters';
+      return;
+    }
+
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (val.length >= 8 && /[0-9]/.test(val)) score++;
+    if (val.length >= 10 && /[A-Z]/.test(val) && /[^A-Za-z0-9]/.test(val)) score++;
+
+    if (score === 1) {
+      b1.className = 'strength-bar active-weak';
+      txt.textContent = 'Weak password';
+      txt.style.color = 'var(--danger)';
+    } else if (score === 2) {
+      b1.className = 'strength-bar active-medium';
+      b2.className = 'strength-bar active-medium';
+      txt.textContent = 'Medium password';
+      txt.style.color = 'var(--gold)';
+    } else if (score >= 3) {
+      b1.className = 'strength-bar active-strong';
+      b2.className = 'strength-bar active-strong';
+      b3.className = 'strength-bar active-strong';
+      txt.textContent = 'Strong password!';
+      txt.style.color = 'var(--success)';
+    }
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const email = document.getElementById('regEmail').value;
+
+    const btn = document.getElementById('regSubmitBtn');
+    btn.disabled = true;
+    btn.innerHTML = `<i class="bi bi-arrow-repeat spin"></i> Sending Verification Code...`;
+
+    setTimeout(() => {
+      DI.UI.toast('<i class="bi bi-check-circle-fill"></i> Verification code sent to your email! Redirecting...', 'success');
+      setTimeout(() => {
+        window.location.href = `verify-email.html?email=${encodeURIComponent(email)}`;
+      }, 1000);
+    }, 1200);
+  }
+</script>
+</body>
+</html>
